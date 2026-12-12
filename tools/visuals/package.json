@@ -1,0 +1,12 @@
+{
+  "name": "voxjaq-visuals",
+  "private": true,
+  "type": "module",
+  "description": "Renders the hero background video and the 3D demonstration project images.",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  }
+}
