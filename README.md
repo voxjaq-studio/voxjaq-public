@@ -60,28 +60,21 @@ Contact details set to `null` are **hidden**, not shown as placeholders. WhatsAp
 
 1. Add images to `src/assets/projects/<slug>/` (WebP, ~1600px wide).
 2. Import them at the top of `src/data/projects.js` and add an entry using the template.
-3. Use `type: 'demo'` for demonstration work. It is labelled clearly on the card and project page.
+3. Use `type: 'sample'` for any entry that uses stock or placeholder imagery. It is labelled clearly on the card and project page.
 4. Rebuild. The project gets its own page at `/portfolio/<slug>`, is added to the sitemap, and appears on the Home page, the Portfolio grid and the matching service section.
 
 Until at least one project exists, the Portfolio page shows a "being prepared" message and the Home page hides its portfolio section.
 
-Current entries: the VOXJAQ website (in-house, live) and two 3D **demonstration** concepts, Hillside Residence and Courtyard Pavilion, rendered with `tools/visuals`. Replace or extend them with client work as it becomes available.
+Current entries: the VOXJAQ website (in-house, live) and two **sample imagery** placeholders, Contemporary Residence and Timber House, which use free Pexels stock photos and are labelled as not VOXJAQ work. Replace them with your own renders or client work as soon as it is available, then delete `src/assets/projects/sample-*` and `src/assets/projects/stock`.
 
-## Hero video and 3D images
+## Hero video and images
 
-`tools/visuals/` generates the homepage background video and the 3D demonstration renders from code (Three.js in headless Chromium, encoded with ffmpeg), so they can be regenerated or restyled:
+- **Hero video** (`src/assets/video/hero.mp4`, about 450 KB): two free Pexels clips, code on a screen (development) crossfading into an architect at a drawing desk (design), cut to a 10-second loop at 1280×720 with no sound. `hero-poster.jpg` shows until it plays.
+- The video starts loading once the page has loaded (1.5 s at the latest), so it never delays the first paint. If a phone blocks autoplay (for example iPhone Low Power Mode), it starts on the visitor's first tap or scroll. A pause button sits in the bottom-right corner of the hero.
+- **3D service and sample project images** are Pexels stock photos in `src/assets/projects/sample-*` and `src/assets/projects/stock`, resized to 1200px and saved as WebP.
+- **Website mock-ups** of this site are real screenshots framed with `tools/visuals/mockups.py`: `python3 mockups.py <screenshots dir> ../../src/assets/projects/voxjaq-website`.
 
-```bash
-cd tools/visuals && npm install
-node render.mjs preview   # sample frames in tools/visuals/frames
-node render.mjs hero      # src/assets/video/hero.mp4 + hero-poster.jpg
-node render.mjs stills    # src/assets/projects/<demo>/*.webp
-python3 mockups.py <screenshots dir> ../../src/assets/projects/voxjaq-website   # website device mock-ups
-```
-
-The video is attached only after the page has loaded, so it never delays the first paint. Visitors who prefer reduced motion or have data saver on see the still poster instead.
-
-To use your own footage, replace `src/assets/video/hero.mp4` (H.264, about 10 s, under 1.5 MB) and `hero-poster.jpg`.
+To use your own footage, replace `hero.mp4` (H.264, about 10 s, under 1.5 MB, no audio) and `hero-poster.jpg`.
 
 ## Environment variables
 
@@ -165,15 +158,16 @@ The site is then served at `https://voxjaq-studio.github.io/voxjaq-public/`. The
 ## Licences and credits
 
 - Fonts: Sora and Inter, both under the SIL Open Font License, self-hosted via Fontsource.
-- All images, renders, mock-ups and the hero video were created for this project (see `tools/visuals`). No stock or third-party imagery is used.
-- Dependencies are MIT-licensed (React, React Router, Vite, Three.js for the tooling only).
+- Hero video and the sample/3D service photos: free stock from Pexels under the [Pexels licence](https://www.pexels.com/license/) (free for commercial use, no attribution required). They are placeholders and are labelled as such on the site.
+- Website mock-ups are screenshots of this site.
+- Dependencies are MIT-licensed (React, React Router, Vite).
 
 ## Quality checks (last run)
 
 - Checklist audit (UX, UI, pre-deployment, features/compliance, security): keyboard focus stays inside the open menu, Escape closes it; back-to-top button; image loading placeholders; FAQ search with an empty state; share and copy-link on project pages; Terms page and footer legal links; consent, draft and duplicate protection on the form; CSP verified with the video, fonts and form working; no overflow at 320px; `npm audit` reports 0 vulnerabilities; no secrets in the repository history or build output.
 
 - Layouts tested at 375, 768, 1280 and 1920px: no horizontal overflow, no console or hydration errors.
-- Lighthouse (mobile, with gzip and caching as a host would serve them): Performance 99, Accessibility 100, Best Practices 100, SEO 100 on all pages; CLS 0.
+- Lighthouse (mobile, simulated slow 4G): Performance 92–97, Accessibility 100, Best Practices 100, SEO 100 on all pages; first content at 1.4 s; CLS 0. Content is visible even before JavaScript loads.
 - Brand emerald `#008F5A` is used for large type, rules and graphics. Small text and button fills use `#007F4F`, a slightly deeper shade that meets WCAG AA contrast.
 
 ## Information still needed before launch
@@ -184,7 +178,7 @@ The site is then served at `https://voxjaq-studio.github.io/voxjaq-public/`. The
 - [ ] **Social media links**, if any → `src/data/site.js`
 - [ ] **Formspree form ID**
 - [ ] **GA4 measurement ID**
-- [ ] **Portfolio projects**: client work to add alongside (or in place of) the current in-house and demonstration entries
+- [ ] **Portfolio projects and 3D imagery**: your own renders or client work to replace the stock-photo sample entries
 - [ ] **Approved vision and mission wording**: current text in `src/pages/About.jsx` is a draft based on the value proposition
 - [ ] **Privacy notice and Terms review**: `src/pages/Privacy.jsx` and `src/pages/Terms.jsx` are plain-language starting points, not legal advice. Confirm the commitments they make: enquiries deleted within 12 months, and requests answered within 30 days
 - [ ] **OG image**: `public/og-image.jpg` is the logo on off-white; replace it with a designed 1200×630 image if desired

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Button from '../components/Button.jsx';
 import CtaBand from '../components/CtaBand.jsx';
@@ -17,24 +17,53 @@ const principles = ['Clear communication', 'Practical solutions', 'Attention to 
 export default function Home() {
   const videoRef = useRef(null);
 
-  // The video is attached only after the page has loaded, so it never
-  // competes with fonts and CSS; the poster frame shows until then.
-  // Visitors who prefer reduced motion or save data keep the still poster.
+  const [paused, setPaused] = useState(false);
+
+  // The video starts loading as soon as the page has loaded (or after 1.5 s at
+  // the latest), so it never competes with the first paint. If the browser
+  // blocks autoplay (for example iPhone Low Power Mode), it starts on the
+  // visitor's first tap or scroll. A pause button is always available.
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
-    const saveData = navigator.connection?.saveData;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || saveData) return;
-    const start = () => {
-      v.src = heroVideo;
-      v.play().catch(() => {});
+    let started = false;
+    const tryPlay = () => v.play().catch(() => {});
+    const kick = () => {
+      if (v.paused && !v.dataset.userPaused) tryPlay();
     };
+    const start = () => {
+      if (started) return;
+      started = true;
+      v.src = heroVideo;
+      v.load();
+      tryPlay();
+    };
+    const timer = setTimeout(start, 1500);
     if (document.readyState === 'complete') start();
-    else {
-      window.addEventListener('load', start, { once: true });
-      return () => window.removeEventListener('load', start);
-    }
+    else window.addEventListener('load', start, { once: true });
+    const events = ['touchstart', 'pointerdown', 'scroll', 'keydown'];
+    events.forEach((e) => window.addEventListener(e, kick, { passive: true }));
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('load', start);
+      events.forEach((e) => window.removeEventListener(e, kick));
+    };
   }, []);
+
+  const toggleVideo = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      delete v.dataset.userPaused;
+      if (!v.src) v.src = heroVideo;
+      v.play().catch(() => {});
+      setPaused(false);
+    } else {
+      v.dataset.userPaused = '1';
+      v.pause();
+      setPaused(true);
+    }
+  };
 
   const featured = projects.slice(0, 3);
 
@@ -47,6 +76,7 @@ export default function Home() {
           poster={heroPoster}
           muted
           loop
+          autoPlay
           playsInline
           preload="none"
           aria-hidden="true"
@@ -74,6 +104,18 @@ export default function Home() {
             </div>
           </div>
         </div>
+        <button
+          type="button"
+          className={styles.videoToggle}
+          onClick={toggleVideo}
+          aria-label={paused ? 'Play background video' : 'Pause background video'}
+        >
+          {paused ? (
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
+          ) : (
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor" /></svg>
+          )}
+        </button>
         <a href="#intro" className={styles.scrollCue} aria-label="Scroll to content">
           <span />
         </a>

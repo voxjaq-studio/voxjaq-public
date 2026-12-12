@@ -15,6 +15,14 @@ const app = (
   </StrictMode>
 );
 
+// Content is visible without JavaScript. Once the app starts, sections
+// already on screen stay visible and only those further down fade in.
+const vh = window.innerHeight;
+document.querySelectorAll('[data-reveal]').forEach((el) => {
+  if (el.getBoundingClientRect().top < vh) el.classList.add('is-visible');
+});
+document.documentElement.classList.add('js');
+
 // Prerendered pages are hydrated; the dev server renders from scratch.
 if (container.hasChildNodes()) hydrateRoot(container, app);
 else createRoot(container).render(app);

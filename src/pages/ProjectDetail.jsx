@@ -55,10 +55,10 @@ export default function ProjectDetail() {
           </dl>
           <div className={styles.body}>
             {project.objective && <p className={styles.objective}>{project.objective}</p>}
-            {project.type === 'demo' && (
+            {project.type === 'sample' && (
               <p className={styles.demoNote}>
-                Demonstration project: a self-initiated concept created by VOXJAQ to show its process. Not a client
-                commission.
+                Sample imagery: free stock photography (Pexels) used as a placeholder until VOXJAQ’s own
+                visualisation work is published. These buildings are not VOXJAQ projects.
               </p>
             )}
             {project.liveUrl && (

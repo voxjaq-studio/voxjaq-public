@@ -1,8 +1,8 @@
 /*
  * Portfolio projects.
  *
- * Add one object per project. Only add genuine work. Mark demonstration or
- * concept work with `type: 'demo'` so it is clearly labelled on the site.
+ * Add one object per project. Only add genuine work. Entries that use stock
+ * or placeholder imagery must have `type: 'sample'` so they are labelled.
  * Each project gets its own page at /portfolio/<slug>.
  *
  * Images: put files in src/assets/projects/<slug>/ and import them at the top
@@ -15,7 +15,7 @@
  * {
  *   slug: 'example-project',               // URL-safe, unique
  *   name: 'Example Project',
- *   type: 'client',                         // 'client' | 'studio' (in-house) | 'demo'
+ *   type: 'client',                         // 'client' | 'studio' (in-house) | 'sample'
  *   category: 'Corporate website',          // client sector or project category
  *   service: 'web-development',             // 'web-development' | '3d-architectural-visualisation'
  *   year: '2026',                           // optional
@@ -34,14 +34,18 @@ import webMobile from '../assets/projects/voxjaq-website/mobile.webp';
 import webServices from '../assets/projects/voxjaq-website/services.webp';
 import webProject from '../assets/projects/voxjaq-website/project-page.webp';
 import webPortfolio from '../assets/projects/voxjaq-website/portfolio-contact.webp';
-import resFront from '../assets/projects/hillside-residence/front.webp';
-import resStreet from '../assets/projects/hillside-residence/street.webp';
-import resAerial from '../assets/projects/hillside-residence/aerial.webp';
-import resDetail from '../assets/projects/hillside-residence/detail.webp';
-import resPlan from '../assets/projects/hillside-residence/plan.webp';
-import pavFront from '../assets/projects/courtyard-pavilion/front.webp';
-import pavEye from '../assets/projects/courtyard-pavilion/eye.webp';
-import pavAerial from '../assets/projects/courtyard-pavilion/aerial.webp';
+// Sample projects use free stock photography from Pexels (pexels.com/license)
+// as placeholders. Replace them with VOXJAQ's own renders when available.
+import resFront from '../assets/projects/sample-residence/front.webp';
+import resGarden from '../assets/projects/sample-residence/garden.webp';
+import resEntrance from '../assets/projects/sample-residence/entrance.webp';
+import resTerrace from '../assets/projects/sample-residence/terrace.webp';
+import resInterior from '../assets/projects/sample-residence/interior.webp';
+import resPlan from '../assets/projects/sample-residence/plan.webp';
+import timFront from '../assets/projects/sample-timber-house/front.webp';
+import timFacade from '../assets/projects/sample-timber-house/facade.webp';
+import timDetail from '../assets/projects/sample-timber-house/detail.webp';
+import timInterior from '../assets/projects/sample-timber-house/interior.webp';
 
 export const projects = [
   {
@@ -54,8 +58,8 @@ export const projects = [
     summary: 'Our own website: a fast, prerendered React site with a video hero, image-led portfolio and a working enquiry form.',
     objective:
       'Present VOXJAQ’s two services clearly, show work through large images rather than long text, and turn visitors into enquiries on any device.',
-    servicesProvided: ['Design', 'Frontend development', 'Hero animation', 'SEO foundations', 'Deployment'],
-    technologies: ['React', 'Vite', 'CSS Modules', 'Three.js', 'GitHub Pages'],
+    servicesProvided: ['Design', 'Frontend development', 'SEO foundations', 'Deployment'],
+    technologies: ['React', 'Vite', 'CSS Modules', 'GitHub Pages'],
     liveUrl: 'https://voxjaq-studio.github.io/voxjaq-public/',
     cover: { src: webCover, alt: 'VOXJAQ homepage shown on a desktop browser and a phone' },
     gallery: [
@@ -66,41 +70,39 @@ export const projects = [
     ],
   },
   {
-    slug: 'hillside-residence',
-    name: 'Hillside Residence',
-    type: 'demo',
-    category: 'Residential concept',
+    slug: 'sample-residence',
+    name: 'Contemporary Residence',
+    type: 'sample',
+    category: 'Residential visualisation',
     service: '3d-architectural-visualisation',
-    year: '2026',
-    summary: 'A two-storey concept house taken from a 2D ground-floor plan to a 3D model and exterior views.',
+    summary: 'Placeholder showing the kind of residential exterior and interior views this service delivers.',
     objective:
-      'Show the full 2D-to-3D process on one design: draw the ground-floor plan, model the building from it, and present it through exterior views a client could review.',
-    servicesProvided: ['2D plan drawing', '2D to 3D conversion', '3D modelling', 'Exterior visualisation'],
-    technologies: ['Three.js (WebGL)'],
-    cover: { src: resFront, alt: 'Clay render of a two-storey white house with a cantilevered upper floor and a pool' },
+      'A typical residential visualisation starts from the 2D floor plan, builds an accurate 3D model, and produces exterior and interior views the client can review before construction.',
+    servicesProvided: ['2D to 3D conversion', '3D modelling', 'Exterior visualisation', 'Interior visualisation'],
+    cover: { src: resFront, alt: 'Modern two-storey house with a flat roof, wood panelling and a paved front yard' },
     gallery: [
-      { src: resPlan, alt: 'Ground-floor plan drawing with living, kitchen, study, entry and pool labelled' },
-      { src: resStreet, alt: 'Eye-level view of the cantilevered upper floor and the glazed living room' },
-      { src: resAerial, alt: 'Aerial view of the house, terrace and pool' },
-      { src: resDetail, alt: 'Close view of the cantilever and the ribbon window' },
+      { src: resPlan, alt: 'Paper floor plan with room layouts and measurements' },
+      { src: resGarden, alt: 'Modern house with a timber pergola, stone wall and palm trees on a lawn' },
+      { src: resEntrance, alt: 'Front of a modern house with a dark timber volume and a paved driveway' },
+      { src: resTerrace, alt: 'Stone steps across a lawn to a house with a timber-slatted upper floor' },
+      { src: resInterior, alt: 'Bright double-height dining room with a staircase and large windows' },
     ],
   },
   {
-    slug: 'courtyard-pavilion',
-    name: 'Courtyard Pavilion',
-    type: 'demo',
-    category: 'Pavilion concept',
+    slug: 'sample-timber-house',
+    name: 'Timber House',
+    type: 'sample',
+    category: 'Residential visualisation',
     service: '3d-architectural-visualisation',
-    year: '2026',
-    summary: 'A single-storey pavilion with a roof that opens around a central courtyard tree.',
+    summary: 'Placeholder showing material and detail studies of a timber-clad home.',
     objective:
-      'Explore how a thin roof plane, slender columns and a glazed room can frame an open courtyard, and present the idea through aerial and eye-level views.',
-    servicesProvided: ['3D modelling', 'Exterior visualisation'],
-    technologies: ['Three.js (WebGL)'],
-    cover: { src: pavFront, alt: 'Clay render of a flat-roofed pavilion on slender columns with a courtyard opening' },
+      'Material studies show clients how cladding, glazing and finishes will look together, from the street view down to close-up details and interiors.',
+    servicesProvided: ['3D modelling', 'Exterior visualisation', 'Material studies'],
+    cover: { src: timFront, alt: 'Modern facade with timber cladding, light stone panels and a wooden gate' },
     gallery: [
-      { src: pavEye, alt: 'Eye-level view under the pavilion roof towards the glazed room and courtyard tree' },
-      { src: pavAerial, alt: 'Aerial view showing the courtyard opening in the roof' },
+      { src: timFacade, alt: 'Narrow modern house with a tall timber-clad tower and a white wall' },
+      { src: timDetail, alt: 'Dark timber-clad wall with a blue-framed window against a blue sky' },
+      { src: timInterior, alt: 'Minimalist living room with a grey sofa and a coffee table' },
     ],
   },
 ];
@@ -108,7 +110,7 @@ export const projects = [
 export const projectTypeLabel = {
   client: 'Client project',
   studio: 'In-house project',
-  demo: 'Demonstration project',
+  sample: 'Sample imagery',
 };
 
 export function getProject(slug) {

@@ -34,7 +34,7 @@
   color: var(--navy);
   border-radius: 999px;
 }
-.badge[data-type='demo'] {
+.badge[data-type='sample'] {
   background: var(--navy);
   color: var(--offwhite);
 }

@@ -12,14 +12,14 @@ const filters = [{ id: 'all', name: 'All work' }, ...services.map(({ id, name })
 export default function Portfolio() {
   const [active, setActive] = useState('all');
   const shown = active === 'all' ? projects : projects.filter((p) => p.service === active);
-  const hasDemo = projects.some((p) => p.type === 'demo');
+  const hasDemo = projects.some((p) => p.type === 'sample');
 
   return (
     <>
       <PageHeader
         eyebrow="Portfolio"
         title="Selected work."
-        lead="Websites and 3D architectural visualisation. Client, in-house and demonstration projects are labelled."
+        lead="Websites and 3D architectural visualisation. Every project is labelled: client, in-house or sample imagery."
       />
 
       <section className={styles.body}>
@@ -53,8 +53,8 @@ export default function Portfolio() {
                 </div>
                 {hasDemo && (
                   <p className={styles.note}>
-                    <strong>Demonstration projects</strong> are self-initiated concepts that show our process. They
-                    are not client commissions.
+                    <strong>Sample imagery</strong> entries use stock photography as placeholders until our own
+                    visualisation work is published. They are not VOXJAQ projects.
                   </p>
                 )}
               </div>
