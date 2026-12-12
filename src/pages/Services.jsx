@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
 import Button from '../components/Button.jsx';
 import CtaBand from '../components/CtaBand.jsx';
+import FaqList from '../components/FaqList.jsx';
 import { serviceImages, serviceGalleries } from '../data/media.js';
 import { services, faqs } from '../data/services.js';
 import { projects } from '../data/projects.js';
@@ -117,16 +118,7 @@ export default function Services() {
               Common questions
             </h2>
           </div>
-          <div className={styles.faq}>
-            {faqs.map((f) => (
-              <details key={f.q}>
-                <summary>
-                  <h3>{f.q}</h3>
-                </summary>
-                <p>{f.a}</p>
-              </details>
-            ))}
-          </div>
+          <FaqList faqs={faqs} />
         </div>
       </section>
 

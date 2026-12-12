@@ -124,3 +124,43 @@
 .success h2 {
   font-size: var(--fs-lg);
 }
+
+.consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-2) var(--s-3);
+  align-items: start;
+  font-size: var(--fs-sm);
+}
+.consent input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--emerald-ink);
+  cursor: pointer;
+}
+.consent label {
+  cursor: pointer;
+}
+.consent .error {
+  grid-column: 2;
+}
+.draft {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  background: var(--emerald-tint);
+  border-left: 3px solid var(--emerald);
+  font-size: var(--fs-sm);
+}
+.draft button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}

@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import CtaBand from '../components/CtaBand.jsx';
 import Button from '../components/Button.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
+import ShareLinks from '../components/ShareLinks.jsx';
 import NotFound from './NotFound.jsx';
 import { projects, getProject, projectTypeLabel } from '../data/projects.js';
 import { services } from '../data/services.js';
@@ -65,6 +66,7 @@ export default function ProjectDetail() {
                 Visit live site
               </Button>
             )}
+            <ShareLinks title={`${project.name} | VOXJAQ`} />
           </div>
         </div>
 

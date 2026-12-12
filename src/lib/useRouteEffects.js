@@ -24,6 +24,17 @@ export function useRouteEffects() {
     trackPageView(pathname);
   }, [pathname, hash]);
 
+  // Mark images as loaded so their skeleton shimmer stops.
+  useEffect(() => {
+    const mark = (img) => img.setAttribute('data-loaded', '');
+    document.querySelectorAll('main img:not([data-loaded])').forEach((img) => {
+      if (img.complete && img.naturalWidth) mark(img);
+    });
+    const onLoad = (e) => e.target.tagName === 'IMG' && mark(e.target);
+    document.addEventListener('load', onLoad, true);
+    return () => document.removeEventListener('load', onLoad, true);
+  }, [pathname]);
+
   // Reveal-on-scroll for elements marked with data-reveal.
   useEffect(() => {
     const els = document.querySelectorAll('[data-reveal]:not(.is-visible)');

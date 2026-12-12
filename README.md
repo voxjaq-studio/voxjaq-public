@@ -30,13 +30,13 @@ public/                Static files copied as-is (icons, OG image, _headers)
 scripts/prerender.js   Renders each route to HTML; writes sitemap.xml, robots.txt, 404.html
 src/
 ├── assets/            Logos (WebP, sized for the web)
-├── components/        Navbar, Footer, Button, ContactForm, ProjectCard, ...
+├── components/        Header, FluidMenu, Footer, ContactForm, FaqList, ShareLinks, BackToTop, ...
 ├── data/
 │   ├── site.js        Company details: email, WhatsApp, social links
 │   ├── services.js    Services, process steps and FAQ content
 │   └── projects.js    Portfolio entries (with a template)
 ├── lib/               Analytics + route effects (head tags, scroll, reveal)
-├── pages/             Home, About, Services, Portfolio, ProjectDetail, Contact, Privacy, NotFound
+├── pages/             Home, About, Services, Portfolio, ProjectDetail, Contact, Privacy, Terms, NotFound
 ├── seo/head.js        Titles, descriptions, Open Graph, canonical and JSON-LD
 ├── styles/            variables.css (design tokens), global.css
 ├── App.jsx            Layout and routes
@@ -105,14 +105,16 @@ The form posts to [Formspree](https://formspree.io) (free tier: 50 submissions/m
 
 Spam protection: a hidden honeypot field, a minimum fill time (bots that submit instantly are silently dropped), and Formspree's server-side filtering. Inputs are validated, trimmed, stripped of control characters and length-limited before sending.
 
-Tested: validation messages, preselecting the service from `/contact?service=…`, a successful submission (payload checked), honeypot blocking, and the server-error message.
+Visitors must tick a consent box (linked to the Privacy notice) before sending. A half-filled form is saved in the visitor's own browser and restored if they leave and come back; the draft is deleted once the enquiry is sent. A second enquiry within a minute is blocked with a friendly message, to stop accidental double sends.
+
+Tested: validation messages, the consent box, draft restore, duplicate blocking, preselecting the service from `/contact?service=…`, a successful submission (payload checked), honeypot blocking, and the server-error message.
 
 ## Analytics (GA4) and consent
 
 - GA4 loads **only** if `VITE_GA_MEASUREMENT_ID` is set **and** the visitor accepts the consent banner. Consent Mode v2 defaults keep ad storage denied.
 - Visitors can change their choice on the Privacy page.
 - Page views are sent on every client-side navigation.
-- Events: `whatsapp_click`, `email_click`, `cta_click`, `form_start` and `generate_lead` (successful enquiry). In GA4, mark `generate_lead` and `whatsapp_click` as **key events**.
+- Events: `whatsapp_click`, `email_click`, `cta_click`, `form_start` and `generate_lead` (successful enquiry) and `share`. In GA4, mark `generate_lead` and `whatsapp_click` as **key events**.
 - Traffic sources and device categories are reported by GA4 automatically.
 
 ## SEO and search
@@ -135,7 +137,7 @@ Recommended: **Cloudflare Pages** or **Netlify** (both free, HTTPS, preview depl
 | Node version | 20+ |
 | Environment variables | as above |
 
-`public/_headers` sets security headers (CSP, HSTS, nosniff, frame protection) and long-term caching for hashed assets on both platforms. Both platforms serve `404.html` for unknown paths automatically.
+`index.html` also carries a Content Security Policy meta tag, so the core policy applies on any host. `public/_headers` sets the full security headers (CSP, HSTS, nosniff, frame protection) and long-term caching for hashed assets on both platforms. Both platforms serve `404.html` for unknown paths automatically.
 
 ### GitHub Pages
 
@@ -146,16 +148,29 @@ Recommended: **Cloudflare Pages** or **Netlify** (both free, HTTPS, preview depl
 3. Optionally add `VITE_FORMSPREE_FORM_ID`, `VITE_GA_MEASUREMENT_ID` and `VITE_GSC_VERIFICATION` under **Settings → Secrets and variables → Actions → Variables**.
 4. Re-run the workflow from the **Actions** tab, or push a commit.
 
-The site is then served at `https://voxjaq-studio.github.io/voxjaq-public/`. The workflow reads the base path and URL from the Pages configuration, so adding a custom domain later needs no code changes. Limitations compared with Netlify or Cloudflare Pages: `_headers` is ignored (no CSP or custom caching), and `robots.txt` only takes effect at a domain root, so it is not honoured under the `/voxjaq-public/` subpath.
+The site is then served at `https://voxjaq-studio.github.io/voxjaq-public/`. The workflow reads the base path and URL from the Pages configuration, so adding a custom domain later needs no code changes. Limitations compared with Netlify or Cloudflare Pages: `_headers` is ignored. The CSP meta tag still applies and `github.io` already forces HTTPS, but clickjacking protection (`frame-ancestors`/`X-Frame-Options`) and custom caching are unavailable, and `robots.txt` only takes effect at a domain root, so it is not honoured under the `/voxjaq-public/` subpath.
 
 ### Branches
 
 - `main` → production deployment.
 - `develop` → preview deployment for testing before merging to `main`.
 - Feature work goes on short-lived branches merged into `develop`.
-- To roll back, redeploy a previous deployment from the host dashboard, or `git revert` the problem commit on `main`.
+
+### Rollback and monitoring
+
+- **Rollback:** `git revert <commit>` on `main` and push; the workflow redeploys the previous state within a few minutes. On GitHub Pages you can also open an earlier successful run in **Actions** and choose **Re-run all jobs**. Netlify and Cloudflare Pages have one-click rollback in their dashboards.
+- **Monitoring:** GitHub emails the repository owner when a deploy workflow fails. For uptime, add the site to a free monitor (for example UptimeRobot or Better Stack) with email alerts.
+- After each deploy, open the live site and check: the home page, one project page, the menu, and a test enquiry.
+
+## Licences and credits
+
+- Fonts: Sora and Inter, both under the SIL Open Font License, self-hosted via Fontsource.
+- All images, renders, mock-ups and the hero video were created for this project (see `tools/visuals`). No stock or third-party imagery is used.
+- Dependencies are MIT-licensed (React, React Router, Vite, Three.js for the tooling only).
 
 ## Quality checks (last run)
+
+- Checklist audit (UX, UI, pre-deployment, features/compliance, security): keyboard focus stays inside the open menu, Escape closes it; back-to-top button; image loading placeholders; FAQ search with an empty state; share and copy-link on project pages; Terms page and footer legal links; consent, draft and duplicate protection on the form; CSP verified with the video, fonts and form working; no overflow at 320px; `npm audit` reports 0 vulnerabilities; no secrets in the repository history or build output.
 
 - Layouts tested at 375, 768, 1280 and 1920px: no horizontal overflow, no console or hydration errors.
 - Lighthouse (mobile, with gzip and caching as a host would serve them): Performance 99, Accessibility 100, Best Practices 100, SEO 100 on all pages; CLS 0.
@@ -171,5 +186,5 @@ The site is then served at `https://voxjaq-studio.github.io/voxjaq-public/`. The
 - [ ] **GA4 measurement ID**
 - [ ] **Portfolio projects**: client work to add alongside (or in place of) the current in-house and demonstration entries
 - [ ] **Approved vision and mission wording**: current text in `src/pages/About.jsx` is a draft based on the value proposition
-- [ ] **Privacy notice review**: `src/pages/Privacy.jsx` is a plain-language starting point, not legal advice
+- [ ] **Privacy notice and Terms review**: `src/pages/Privacy.jsx` and `src/pages/Terms.jsx` are plain-language starting points, not legal advice. Confirm the commitments they make: enquiries deleted within 12 months, and requests answered within 30 days
 - [ ] **OG image**: `public/og-image.jpg` is the logo on off-white; replace it with a designed 1200×630 image if desired

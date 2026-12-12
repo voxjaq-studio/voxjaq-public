@@ -36,11 +36,19 @@ export default function FluidMenu({ tone = 'dark' }) {
     };
     document.addEventListener('keydown', onKey);
     document.documentElement.style.overflow = 'hidden';
+    // Keep keyboard and screen-reader focus inside the menu while it is open.
+    const header = document.querySelector('header');
+    const behind = [
+      ...[...(header?.parentElement?.children || [])].filter((el) => el !== header),
+      header?.querySelector('a'),
+    ].filter(Boolean);
+    behind.forEach((el) => (el.inert = true));
     const id = setTimeout(() => firstLinkRef.current?.focus({ preventScroll: true }), 250);
     return () => {
       clearTimeout(id);
       document.removeEventListener('keydown', onKey);
       document.documentElement.style.overflow = '';
+      behind.forEach((el) => (el.inert = false));
     };
   }, [open]);
 

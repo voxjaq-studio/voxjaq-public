@@ -69,3 +69,8 @@
     grid-column: auto;
   }
 }
+
+.legal {
+  display: flex;
+  gap: var(--s-5);
+}
