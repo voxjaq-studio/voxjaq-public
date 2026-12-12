@@ -1,0 +1,8 @@
+{
+  "name": "VOXJAQ",
+  "short_name": "VOXJAQ",
+  "icons": [{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }],
+  "theme_color": "#101A2B",
+  "background_color": "#F7F7F2",
+  "display": "standalone"
+}
