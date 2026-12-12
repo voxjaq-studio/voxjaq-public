@@ -4,18 +4,30 @@
   z-index: 50;
   height: var(--header-h);
   color: var(--navy);
+  isolation: isolate;
   transition:
-    background-color 300ms var(--ease),
     border-color 300ms var(--ease),
     color 300ms var(--ease);
   border-bottom: 1px solid transparent;
 }
+.header::before {
+  /* Background lives on a pseudo-element: a backdrop-filter on the header
+     itself would trap the menu's fixed-position backdrop inside it. */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: transparent;
+  transition: background-color 300ms var(--ease);
+}
 .header[data-solid='true'] {
-  background: rgba(247, 247, 242, 0.92);
   border-bottom-color: var(--line);
 }
+.header[data-solid='true']::before {
+  background: rgba(247, 247, 242, 0.92);
+}
 @supports (backdrop-filter: blur(1px)) {
-  .header[data-solid='true'] {
+  .header[data-solid='true']::before {
     backdrop-filter: saturate(1.4) blur(12px);
   }
 }

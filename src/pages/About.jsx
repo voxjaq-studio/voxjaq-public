@@ -1,8 +1,8 @@
 import PageHeader from '../components/PageHeader.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import { site } from '../data/site.js';
-import planImg from '../assets/projects/hillside-residence/plan.webp';
-import modelImg from '../assets/projects/hillside-residence/street.webp';
+import planImg from '../assets/projects/stock/plan-detail.webp';
+import modelImg from '../assets/projects/stock/model.webp';
 import styles from './About.module.css';
 
 /*
@@ -75,11 +75,11 @@ export default function About() {
 
       <div className={`container ${styles.pair}`}>
         <figure data-reveal>
-          <img src={planImg} alt="2D ground-floor plan of a concept house" loading="lazy" decoding="async" />
+          <img src={planImg} alt="Close-up of a 2D architectural floor plan drawing" loading="lazy" decoding="async" />
           <figcaption>01 · Drawing</figcaption>
         </figure>
         <figure data-reveal>
-          <img src={modelImg} alt="The same house modelled in 3D, seen at eye level" loading="lazy" decoding="async" />
+          <img src={modelImg} alt="Architect measuring a white architectural scale model" loading="lazy" decoding="async" />
           <figcaption>02 · Model</figcaption>
         </figure>
       </div>

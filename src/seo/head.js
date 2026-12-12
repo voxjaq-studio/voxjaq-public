@@ -26,7 +26,7 @@ const pages = {
     crumb: 'Portfolio',
     title: 'Portfolio | VOXJAQ',
     description:
-      'Selected web development and 3D architectural visualisation projects by VOXJAQ, including client work and clearly labelled demonstration projects.',
+      'Selected web development and 3D architectural visualisation projects by VOXJAQ, with every entry clearly labelled.',
   },
   '/contact': {
     crumb: 'Contact',

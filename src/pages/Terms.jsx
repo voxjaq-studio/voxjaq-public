@@ -27,16 +27,17 @@ export default function Terms() {
             information only. Service descriptions are not an offer, and prices are confirmed only in a written quote.
           </p>
 
-          <h2>Portfolio and demonstration work</h2>
+          <h2>Portfolio and sample imagery</h2>
           <p>
-            Projects are labelled as client, in-house or demonstration work. Demonstration projects are self-initiated
-            concepts created to show our process. They are not client commissions and do not represent built buildings.
+            Projects are labelled as client, in-house or sample imagery. Sample entries use free stock photography from
+            Pexels as placeholders. They are not VOXJAQ projects and do not represent work carried out by VOXJAQ.
           </p>
 
           <h2>Intellectual property</h2>
           <p>
-            The content of this site, including text, images, renders, video and the {site.name} name and logo, belongs
-            to {site.name} unless stated otherwise. You may share links to the site, but you may not copy or reuse its
+            The content of this site, including text, images, video and the {site.name} name and logo, belongs
+            to {site.name} unless stated otherwise. Stock photography and footage from Pexels is used under the Pexels
+            licence. You may share links to the site, but you may not copy or reuse its
             content without permission. Ownership of work created for clients is set out in each project agreement.
           </p>
 
