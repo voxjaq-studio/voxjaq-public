@@ -1,0 +1,126 @@
+.form {
+  display: grid;
+  gap: var(--s-5);
+}
+.row {
+  display: grid;
+  gap: var(--s-5);
+}
+@media (min-width: 40rem) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.field {
+  display: grid;
+  gap: var(--s-2);
+  align-content: start;
+}
+.field label {
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.optional {
+  font-weight: 400;
+  color: var(--muted);
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.875rem;
+  background: var(--white);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font-size: 1rem; /* 16px prevents iOS zoom on focus */
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.field textarea {
+  resize: vertical;
+  min-height: 9rem;
+}
+.field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23101A2B' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.5rem;
+}
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--navy-60);
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--emerald);
+  box-shadow: 0 0 0 3px rgba(0, 143, 90, 0.18);
+}
+.field [aria-invalid='true'] {
+  border-color: var(--error);
+}
+.hint {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.error {
+  font-size: var(--fs-sm);
+  color: var(--error);
+}
+.summary {
+  padding: var(--s-4) var(--s-5);
+  border-left: 3px solid var(--error);
+  background: #fbeceb;
+  font-size: var(--fs-sm);
+}
+.summary:focus {
+  outline: 2px solid var(--error);
+  outline-offset: 2px;
+}
+.summary p {
+  font-weight: 600;
+  margin-bottom: var(--s-2);
+}
+.summary ul {
+  padding-left: 1.1rem;
+}
+.summary a {
+  color: var(--error);
+}
+.serverError {
+  padding: var(--s-4) var(--s-5);
+  border-left: 3px solid var(--error);
+  background: #fbeceb;
+  font-size: var(--fs-sm);
+}
+.submitRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4);
+}
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.success {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+  padding: var(--s-6);
+  border-left: 4px solid var(--emerald);
+  background: var(--emerald-tint);
+}
+.success:focus {
+  outline: none;
+}
+.success h2 {
+  font-size: var(--fs-lg);
+}

@@ -1,0 +1,17 @@
+.prose {
+  display: grid;
+  gap: var(--s-4);
+  max-width: 46rem;
+}
+.prose h2 {
+  font-size: var(--fs-lg);
+  margin-top: var(--s-5);
+}
+.prose h2:first-child {
+  margin-top: 0;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}

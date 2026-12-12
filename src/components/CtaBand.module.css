@@ -1,0 +1,24 @@
+.band {
+  padding-block: clamp(3.5rem, 2rem + 5vw, 6rem);
+  border-top: 4px solid var(--emerald);
+}
+.inner {
+  display: grid;
+  gap: var(--s-6);
+  align-items: end;
+}
+.title {
+  font-size: var(--fs-2xl);
+  margin-bottom: var(--s-4);
+  max-width: 16ch;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+@media (min-width: 56rem) {
+  .inner {
+    grid-template-columns: 1.4fr auto;
+  }
+}

@@ -1,0 +1,64 @@
+/* VOXJAQ design tokens. Change brand values here only. */
+:root {
+  /* Brand colours */
+  --navy: #101a2b;
+  --navy-80: #2a3446;
+  --navy-60: #535c6c;
+  --emerald: #008f5a;
+  /* Slightly deeper emerald for small text and button fills: meets WCAG AA
+     (4.7:1 on off-white, 5:1 under white text). Brand #008F5A stays for
+     large type, rules and graphics. */
+  --emerald-ink: #007f4f;
+  --emerald-dark: #00683f;
+  --emerald-tint: #e3f2ea;
+  --offwhite: #f7f7f2;
+  --white: #ffffff;
+
+  /* Neutrals derived from navy, used for lines and muted text */
+  --line: #dcdcd3;
+  --line-strong: #b9bbb3;
+  --muted: #535c6c;
+
+  /* Semantic */
+  --bg: var(--offwhite);
+  --surface: var(--white);
+  --text: var(--navy);
+  --accent: var(--emerald);
+  --error: #b3261e;
+
+  /* Type */
+  --font-heading: 'Sora Variable', 'Sora', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-xl: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+  --fs-2xl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --fs-3xl: clamp(2.375rem, 1.5rem + 3.8vw, 4.25rem);
+
+  /* Space (4px base) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --section-y: clamp(4rem, 2.5rem + 6vw, 8rem);
+
+  /* Layout */
+  --container: 76rem;
+  --gutter: clamp(1.25rem, 0.75rem + 2.5vw, 2.5rem);
+  --header-h: 4.5rem;
+
+  /* Shape: sharp geometry, minimal rounding */
+  --radius: 2px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 180ms;
+}

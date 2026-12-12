@@ -1,0 +1,24 @@
+.banner {
+  position: fixed;
+  z-index: 60;
+  left: var(--s-4);
+  right: var(--s-4);
+  bottom: var(--s-4);
+  display: grid;
+  gap: var(--s-4);
+  max-width: 34rem;
+  padding: var(--s-5);
+  background: var(--white);
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--emerald);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(16, 26, 43, 0.12);
+  font-size: var(--fs-sm);
+}
+.actions {
+  display: flex;
+  gap: var(--s-3);
+}
+.actions > * {
+  flex: 1;
+}
