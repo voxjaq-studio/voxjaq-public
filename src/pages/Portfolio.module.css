@@ -12,9 +12,14 @@
 }
 
 .toolbar {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
   gap: var(--s-4);
   margin-bottom: var(--s-6);
+  padding-bottom: var(--s-5);
+  border-bottom: 1px solid var(--line);
 }
 .filters {
   display: flex;
@@ -22,10 +27,10 @@
   gap: var(--s-2);
 }
 .filter {
-  padding: 0.55rem 1rem;
+  padding: 0.55rem 1.1rem;
   border: 1px solid var(--line-strong);
   background: transparent;
-  border-radius: var(--radius);
+  border-radius: 999px;
   font-size: var(--fs-sm);
   font-weight: 500;
   cursor: pointer;
@@ -40,21 +45,23 @@
   color: var(--offwhite);
 }
 .note {
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
   color: var(--muted);
+  max-width: 26rem;
+}
+.body {
+  padding-bottom: var(--section-y);
 }
 .grid {
   display: grid;
-  gap: var(--s-5);
+  gap: var(--s-8) var(--s-5);
 }
-@media (min-width: 40rem) {
+@media (min-width: 48rem) {
   .grid {
     grid-template-columns: repeat(2, 1fr);
   }
-}
-@media (min-width: 64rem) {
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
+  .grid > :first-child {
+    grid-column: 1 / -1;
   }
 }
 .none {

@@ -2,16 +2,11 @@ import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
 import Button from '../components/Button.jsx';
 import CtaBand from '../components/CtaBand.jsx';
-import { PlanTo3D, ResponsiveLayout } from '../components/Visuals.jsx';
+import { serviceImages, serviceGalleries } from '../data/media.js';
 import { services, faqs } from '../data/services.js';
 import { projects } from '../data/projects.js';
 import { trackEvent } from '../lib/analytics.js';
 import styles from './Services.module.css';
-
-const visuals = {
-  'web-development': ResponsiveLayout,
-  '3d-architectural-visualisation': PlanTo3D,
-};
 
 export default function Services() {
   return (
@@ -32,8 +27,9 @@ export default function Services() {
       </PageHeader>
 
       {services.map((s, i) => {
-        const Visual = visuals[s.id];
+        const img = serviceImages[s.id];
         const related = projects.filter((p) => p.service === s.id && p.cover).slice(0, 3);
+        const extra = serviceGalleries[s.id] || [];
         return (
           <section
             key={s.id}
@@ -56,7 +52,7 @@ export default function Services() {
                   </Button>
                 </div>
                 <figure className={styles.figure} data-reveal>
-                  <Visual />
+                  <img src={img.src} alt={img.alt} loading={i ? 'lazy' : undefined} decoding="async" />
                 </figure>
               </div>
 
@@ -87,9 +83,17 @@ export default function Services() {
                 </div>
               </div>
 
+              {extra.length > 0 && (
+                <div className={styles.strip} data-reveal>
+                  {extra.map((g) => (
+                    <img key={g.src} src={g.src} alt={g.alt} loading="lazy" decoding="async" />
+                  ))}
+                </div>
+              )}
+
               {related.length > 0 && (
                 <div className={styles.examples}>
-                  <h3 className={styles.colTitle}>Examples</h3>
+                  <h3 className={styles.colTitle}>Related work</h3>
                   <div className={styles.exampleGrid}>
                     {related.map((p) => (
                       <Link key={p.slug} to={`/portfolio/${p.slug}`} className={styles.example}>

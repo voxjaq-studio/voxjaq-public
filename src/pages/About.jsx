@@ -1,6 +1,8 @@
 import PageHeader from '../components/PageHeader.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import { site } from '../data/site.js';
+import planImg from '../assets/projects/hillside-residence/plan.webp';
+import modelImg from '../assets/projects/hillside-residence/street.webp';
 import styles from './About.module.css';
 
 /*
@@ -70,6 +72,17 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      <div className={`container ${styles.pair}`}>
+        <figure data-reveal>
+          <img src={planImg} alt="2D ground-floor plan of a concept house" loading="lazy" decoding="async" />
+          <figcaption>01 · Drawing</figcaption>
+        </figure>
+        <figure data-reveal>
+          <img src={modelImg} alt="The same house modelled in 3D, seen at eye level" loading="lazy" decoding="async" />
+          <figcaption>02 · Model</figcaption>
+        </figure>
+      </div>
 
       <section className="section--dark section" aria-labelledby="vm-title">
         <div className="container">

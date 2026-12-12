@@ -245,3 +245,10 @@ textarea {
     transform: none !important;
   }
 }
+
+main {
+  outline: none;
+}
+.below-header {
+  padding-top: var(--header-h);
+}
