@@ -1,0 +1,232 @@
+.root {
+  --ease-fluid: cubic-bezier(0.76, 0, 0.24, 1);
+  --t: 720ms;
+  --btn: 3rem;
+  /* Trigger and panel share one anchor so the panel grows out of the button. */
+  --top: calc((var(--header-h) - var(--btn)) / 2);
+  --right: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+  position: relative;
+  z-index: 70;
+}
+
+/* ---------- Trigger: pill with current page name + icon ---------- */
+.trigger {
+  position: fixed;
+  top: var(--top);
+  right: var(--right);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: var(--btn);
+  padding: 0 0 0 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  background: var(--navy);
+  color: var(--offwhite);
+  transition:
+    background-color 400ms var(--ease-fluid),
+    color 400ms var(--ease-fluid);
+}
+.root[data-tone='light'] .trigger,
+.root[data-open='true'] .trigger {
+  background: var(--offwhite);
+  color: var(--navy);
+}
+
+.current {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-right: 0.5rem;
+}
+.dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--emerald);
+}
+.currentText {
+  display: inline-block;
+  min-width: 3.5rem;
+  text-align: left;
+}
+
+.icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--btn);
+  height: var(--btn);
+}
+.icon i {
+  position: absolute;
+  width: 1.1rem;
+  height: 2px;
+  background: currentColor;
+  transition: transform 500ms var(--ease-fluid);
+}
+.icon i:first-child {
+  transform: translateY(-3.5px);
+}
+.icon i:last-child {
+  transform: translateY(3.5px);
+}
+.root[data-open='true'] .icon i:first-child {
+  transform: rotate(45deg);
+}
+.root[data-open='true'] .icon i:last-child {
+  transform: rotate(-45deg);
+}
+
+/* ---------- Scrim ---------- */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: rgba(16, 26, 43, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--t) var(--ease-fluid),
+    visibility 0s linear var(--t);
+}
+.root[data-open='true'] .scrim {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--t) var(--ease-fluid);
+}
+
+/* ---------- Panel: grows out of the button as a circle ---------- */
+.panel {
+  position: fixed;
+  z-index: 2;
+  top: var(--top);
+  right: max(0.75rem, calc(var(--right) - 0.75rem));
+  width: min(30rem, calc(100vw - 1.5rem));
+  max-height: calc(100svh - 2 * var(--top));
+  overflow-y: auto;
+  padding: calc(var(--btn) + 2.5rem) 2rem 2rem;
+  background: var(--navy);
+  color: var(--offwhite);
+  border-radius: 1.25rem;
+  box-shadow:
+    inset 0 0 0 1px rgba(247, 247, 242, 0.1),
+    0 24px 60px rgba(5, 10, 20, 0.45);
+  /* closed: a circle the size of the icon, centred on it */
+  --cx: calc(100% - var(--btn) / 2 - (max(0.75rem, calc(var(--right) - 0.75rem)) - var(--right)) * -1);
+  clip-path: circle(calc(var(--btn) / 2) at var(--cx) calc(var(--btn) / 2));
+  visibility: hidden;
+  transition:
+    clip-path var(--t) var(--ease-fluid),
+    visibility 0s linear var(--t);
+}
+.root[data-open='true'] .panel {
+  clip-path: circle(150% at var(--cx) calc(var(--btn) / 2));
+  visibility: visible;
+  transition: clip-path var(--t) var(--ease-fluid);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.list li {
+  border-bottom: 1px solid rgba(247, 247, 242, 0.12);
+}
+.link {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.85rem;
+  text-decoration: none;
+}
+.num {
+  font-family: var(--font-heading);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  color: rgba(247, 247, 242, 0.45);
+  min-width: 1.5rem;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.label {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 1.6rem + 2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  transform: translateY(110%);
+  transition:
+    transform 400ms var(--ease-fluid),
+    color 200ms ease;
+}
+.link:hover .label,
+.link:focus-visible .label {
+  color: #3fc28e;
+}
+.active .label {
+  color: #3fc28e;
+}
+.active .num {
+  color: #3fc28e;
+}
+
+.root[data-open='true'] .label {
+  transform: none;
+  transition: transform 700ms var(--ease-fluid) calc(180ms + var(--i) * 60ms), color 200ms ease;
+}
+.root[data-open='true'] .num {
+  opacity: 1;
+  transition: opacity 500ms ease calc(320ms + var(--i) * 60ms);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 2rem;
+  font-size: var(--fs-sm);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease;
+}
+.root[data-open='true'] .foot {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 600ms ease calc(200ms + var(--i) * 60ms),
+    transform 600ms var(--ease-fluid) calc(200ms + var(--i) * 60ms);
+}
+.tag {
+  width: 100%;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: rgba(247, 247, 242, 0.6);
+}
+.foot a {
+  color: var(--offwhite);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    --t: 1ms;
+  }
+  .label,
+  .root[data-open='true'] .label {
+    transition: none;
+  }
+}

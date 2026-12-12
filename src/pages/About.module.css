@@ -101,3 +101,32 @@
   gap: var(--s-4);
   max-width: 52rem;
 }
+
+.pair {
+  display: grid;
+  gap: var(--s-4);
+  padding-bottom: var(--section-y);
+}
+.pair figure {
+  margin: 0;
+}
+.pair img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #e9e8e2;
+}
+.pair figcaption {
+  margin-top: var(--s-3);
+  font-family: var(--font-heading);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+@media (min-width: 48rem) {
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}

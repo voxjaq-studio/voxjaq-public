@@ -65,6 +65,24 @@ Contact details set to `null` are **hidden**, not shown as placeholders. WhatsAp
 
 Until at least one project exists, the Portfolio page shows a "being prepared" message and the Home page hides its portfolio section.
 
+Current entries: the VOXJAQ website (in-house, live) and two 3D **demonstration** concepts, Hillside Residence and Courtyard Pavilion, rendered with `tools/visuals`. Replace or extend them with client work as it becomes available.
+
+## Hero video and 3D images
+
+`tools/visuals/` generates the homepage background video and the 3D demonstration renders from code (Three.js in headless Chromium, encoded with ffmpeg), so they can be regenerated or restyled:
+
+```bash
+cd tools/visuals && npm install
+node render.mjs preview   # sample frames in tools/visuals/frames
+node render.mjs hero      # src/assets/video/hero.mp4 + hero-poster.jpg
+node render.mjs stills    # src/assets/projects/<demo>/*.webp
+python3 mockups.py <screenshots dir> ../../src/assets/projects/voxjaq-website   # website device mock-ups
+```
+
+The video is attached only after the page has loaded, so it never delays the first paint. Visitors who prefer reduced motion or have data saver on see the still poster instead.
+
+To use your own footage, replace `src/assets/video/hero.mp4` (H.264, about 10 s, under 1.5 MB) and `hero-poster.jpg`.
+
 ## Environment variables
 
 None of these are secrets. They are public identifiers that are embedded in the browser bundle by design. Set them in your host's dashboard for production builds.
@@ -151,7 +169,7 @@ The site is then served at `https://voxjaq-studio.github.io/voxjaq-public/`. The
 - [ ] **Social media links**, if any → `src/data/site.js`
 - [ ] **Formspree form ID**
 - [ ] **GA4 measurement ID**
-- [ ] **Portfolio projects**: names, categories, descriptions, objectives, images and live links, with client/demo status
+- [ ] **Portfolio projects**: client work to add alongside (or in place of) the current in-house and demonstration entries
 - [ ] **Approved vision and mission wording**: current text in `src/pages/About.jsx` is a draft based on the value proposition
 - [ ] **Privacy notice review**: `src/pages/Privacy.jsx` is a plain-language starting point, not legal advice
 - [ ] **OG image**: `public/og-image.jpg` is the logo on off-white; replace it with a designed 1200×630 image if desired

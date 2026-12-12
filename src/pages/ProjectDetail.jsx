@@ -1,8 +1,9 @@
 import { Link, useParams } from 'react-router-dom';
 import CtaBand from '../components/CtaBand.jsx';
 import Button from '../components/Button.jsx';
+import ProjectCard from '../components/ProjectCard.jsx';
 import NotFound from './NotFound.jsx';
-import { getProject, projectTypeLabel } from '../data/projects.js';
+import { projects, getProject, projectTypeLabel } from '../data/projects.js';
 import { services } from '../data/services.js';
 import styles from './ProjectDetail.module.css';
 
@@ -11,74 +12,51 @@ export default function ProjectDetail() {
   const project = getProject(slug);
   if (!project) return <NotFound />;
   const service = services.find((s) => s.id === project.service);
+  const others = projects.filter((p) => p.slug !== slug).slice(0, 2);
+
+  const facts = [
+    ['Type', projectTypeLabel[project.type]],
+    ['Category', project.category],
+    service && ['Service', <Link key="s" to={`/services#${service.id}`}>{service.name}</Link>],
+    project.servicesProvided?.length && ['Work', project.servicesProvided.join(', ')],
+    project.technologies?.length && ['Tools', project.technologies.join(', ')],
+    project.year && ['Year', project.year],
+  ].filter(Boolean);
 
   return (
     <>
       <article>
-        <header className={styles.header}>
-          <div className="container">
-            <nav aria-label="Breadcrumb" className={styles.crumbs}>
-              <Link to="/portfolio">Portfolio</Link> <span aria-hidden="true">/</span> {project.name}
-            </nav>
-            <p className={styles.badge} data-type={project.type}>
-              {projectTypeLabel[project.type]}
-            </p>
-            <h1>{project.name}</h1>
-            <p className="lead" style={{ marginTop: 'var(--s-4)' }}>
-              {project.summary}
-            </p>
-          </div>
+        <header className={`container ${styles.header}`}>
+          <nav aria-label="Breadcrumb" className={styles.crumbs}>
+            <Link to="/portfolio">Portfolio</Link> <span aria-hidden="true">/</span> {project.name}
+          </nav>
+          <h1 className={styles.title}>{project.name}</h1>
+          <p className={styles.summary}>{project.summary}</p>
         </header>
 
         {project.cover && (
-          <div className="container">
-            <img className={styles.cover} src={project.cover.src} alt={project.cover.alt} decoding="async" />
+          <div className={`container ${styles.coverWrap}`}>
+            <img className={styles.cover} src={project.cover.src} alt={project.cover.alt} decoding="async" fetchPriority="high" />
+            <span className={styles.badge} data-type={project.type}>
+              {projectTypeLabel[project.type]}
+            </span>
           </div>
         )}
 
-        <div className={`container section ${styles.layout}`}>
+        <div className={`container ${styles.info}`}>
           <dl className={styles.facts}>
-            <div>
-              <dt>Category</dt>
-              <dd>{project.category}</dd>
-            </div>
-            {service && (
-              <div>
-                <dt>Service</dt>
-                <dd>
-                  <Link to={`/services#${service.id}`}>{service.name}</Link>
-                </dd>
+            {facts.map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
               </div>
-            )}
-            {project.servicesProvided?.length > 0 && (
-              <div>
-                <dt>Work provided</dt>
-                <dd>{project.servicesProvided.join(', ')}</dd>
-              </div>
-            )}
-            {project.technologies?.length > 0 && (
-              <div>
-                <dt>Technologies</dt>
-                <dd>{project.technologies.join(', ')}</dd>
-              </div>
-            )}
-            {project.year && (
-              <div>
-                <dt>Year</dt>
-                <dd>{project.year}</dd>
-              </div>
-            )}
+            ))}
           </dl>
           <div className={styles.body}>
-            {project.objective && (
-              <>
-                <h2>Objective</h2>
-                <p>{project.objective}</p>
-              </>
-            )}
+            {project.objective && <p className={styles.objective}>{project.objective}</p>}
             {project.type === 'demo' && (
               <p className={styles.demoNote}>
-                This is a demonstration project, created by VOXJAQ to show its capabilities. It is not a client
+                Demonstration project: a self-initiated concept created by VOXJAQ to show its process. Not a client
                 commission.
               </p>
             )}
@@ -92,12 +70,29 @@ export default function ProjectDetail() {
 
         {project.gallery?.length > 0 && (
           <div className={`container ${styles.gallery}`}>
-            {project.gallery.map((img) => (
-              <img key={img.src} src={img.src} alt={img.alt} loading="lazy" decoding="async" />
+            {project.gallery.map((img, i) => (
+              <figure key={img.src} className={styles.figure} data-wide={i % 3 === 0} data-reveal>
+                <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
+              </figure>
             ))}
           </div>
         )}
       </article>
+
+      {others.length > 0 && (
+        <section className={`section ${styles.more}`} aria-labelledby="more-title">
+          <div className="container">
+            <h2 id="more-title" className={styles.moreTitle}>
+              More work
+            </h2>
+            <div className={styles.moreGrid}>
+              {others.map((p) => (
+                <ProjectCard key={p.slug} project={p} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       <CtaBand location="project_cta" />
     </>
   );

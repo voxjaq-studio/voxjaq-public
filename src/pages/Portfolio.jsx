@@ -19,10 +19,10 @@ export default function Portfolio() {
       <PageHeader
         eyebrow="Portfolio"
         title="Selected work."
-        lead="Web development and 3D architectural visualisation projects. Client projects and demonstration projects are clearly labelled."
+        lead="Websites and 3D architectural visualisation. Client, in-house and demonstration projects are labelled."
       />
 
-      <section className="section">
+      <section className={styles.body}>
         <div className="container">
           {projects.length === 0 ? (
             <div className={styles.empty}>
@@ -53,8 +53,8 @@ export default function Portfolio() {
                 </div>
                 {hasDemo && (
                   <p className={styles.note}>
-                    <strong>Demonstration projects</strong> are self-initiated work created to show our capabilities.
-                    They are not client commissions.
+                    <strong>Demonstration projects</strong> are self-initiated concepts that show our process. They
+                    are not client commissions.
                   </p>
                 )}
               </div>
@@ -62,8 +62,8 @@ export default function Portfolio() {
                 Showing {shown.length} project{shown.length === 1 ? '' : 's'}
               </p>
               <div className={styles.grid}>
-                {shown.map((p) => (
-                  <ProjectCard key={p.slug} project={p} headingLevel={2} />
+                {shown.map((p, i) => (
+                  <ProjectCard key={p.slug} project={p} headingLevel={2} large={i === 0} eager={i === 0} />
                 ))}
               </div>
               {shown.length === 0 && <p className={styles.none}>No projects in this category yet.</p>}

@@ -1,28 +1,12 @@
 .header {
-  padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) clamp(2.5rem, 2rem + 3vw, 4.5rem);
-  border-bottom: 1px solid var(--line);
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  background-position: -1px -1px;
-  -webkit-mask-image: none;
-  position: relative;
-}
-.header::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, var(--offwhite) 35%, rgba(247, 247, 242, 0.75));
-  pointer-events: none;
-}
-.header > * {
-  position: relative;
-  z-index: 1;
+  padding-block: clamp(3rem, 2rem + 6vw, 8rem) clamp(2rem, 1.5rem + 3vw, 4rem);
 }
 .title {
   margin-top: var(--s-4);
-  max-width: 18ch;
+  font-size: clamp(2.6rem, 1.4rem + 5.5vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  max-width: 16ch;
 }
 .lead {
   margin-top: var(--s-5);

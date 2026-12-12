@@ -1,5 +1,5 @@
-import { Routes, Route } from 'react-router-dom';
-import Navbar from './components/Navbar.jsx';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import ConsentBanner from './components/ConsentBanner.jsx';
 import Home from './pages/Home.jsx';
@@ -14,13 +14,14 @@ import { useRouteEffects } from './lib/useRouteEffects.js';
 
 export default function App() {
   useRouteEffects();
+  const { pathname } = useLocation();
   return (
     <>
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <Navbar />
-      <main id="main" tabIndex={-1} style={{ outline: 'none' }}>
+      <Header />
+      <main id="main" tabIndex={-1} className={pathname === '/' ? undefined : 'below-header'}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />

@@ -1,0 +1,41 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--header-h);
+  color: var(--navy);
+  transition:
+    background-color 300ms var(--ease),
+    border-color 300ms var(--ease),
+    color 300ms var(--ease);
+  border-bottom: 1px solid transparent;
+}
+.header[data-solid='true'] {
+  background: rgba(247, 247, 242, 0.92);
+  border-bottom-color: var(--line);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .header[data-solid='true'] {
+    backdrop-filter: saturate(1.4) blur(12px);
+  }
+}
+.header[data-tone='light'] {
+  color: var(--offwhite);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  text-decoration: none;
+}
+.wordmark {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.18em;
+}
