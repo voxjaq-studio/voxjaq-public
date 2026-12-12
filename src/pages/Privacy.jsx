@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
 import Button from '../components/Button.jsx';
 import { site } from '../data/site.js';
@@ -44,16 +45,50 @@ export default function Privacy() {
             </div>
           )}
 
+          <h2 id="cookies">Cookies and browser storage</h2>
+          <p>This site does not use advertising cookies. It stores a small amount of information in your browser:</p>
+          <ul className={styles.list}>
+            <li>
+              <strong>voxjaq-consent</strong> (local storage): remembers whether you accepted or declined analytics, so
+              we do not ask again.
+            </li>
+            <li>
+              <strong>voxjaq-enquiry-draft</strong> (local storage): keeps what you type in the enquiry form, only on
+              this device, so it is not lost if the page reloads. It is deleted when your enquiry is sent or when you
+              choose “Clear form”.
+            </li>
+            <li>
+              <strong>voxjaq-enquiry-sent</strong> (local storage): the time of your last enquiry, used to prevent
+              accidental duplicate submissions.
+            </li>
+            <li>
+              <strong>Google Analytics cookies</strong> (<code>_ga</code>, <code>_ga_*</code>): set only if analytics
+              is enabled on this site and you accept it. They expire after up to two years.
+            </li>
+          </ul>
+          <p>You can clear all of these at any time through your browser settings.</p>
+
           <h2>WhatsApp and email</h2>
           <p>
             If you contact us by WhatsApp or email, your message is handled by those services under their own privacy
             policies.
           </p>
 
-          <h2>Your choices</h2>
+          <h2>How long we keep enquiries</h2>
           <p>
-            You can ask us to access, correct or delete the personal information you have sent us. Contact us through
-            the {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : 'contact page'}.
+            We keep enquiry details only as long as needed to respond and, if we work together, to manage the project.
+            Enquiries that do not lead to a project are deleted within 12 months.
+          </p>
+
+          <h2 id="your-rights">Your rights and deleting your data</h2>
+          <p>
+            You can ask us to access, correct or delete the personal information you have sent us, at any time and
+            free of charge. To make a request, {site.email ? <>email <a href={`mailto:${site.email}`}>{site.email}</a></> : <>send a message through the <Link to="/contact">contact page</Link></>}{' '}
+            with “Data request” in your message. We will confirm and complete the request within 30 days.
+          </p>
+          <p>
+            We collect only what we need to respond to an enquiry. This site is intended for businesses and adults and
+            is not directed at children.
           </p>
         </div>
       </section>

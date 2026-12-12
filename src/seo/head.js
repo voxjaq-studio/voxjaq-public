@@ -37,7 +37,12 @@ const pages = {
   '/privacy': {
     crumb: 'Privacy notice',
     title: 'Privacy Notice | VOXJAQ',
-    description: 'How VOXJAQ handles enquiry data and website analytics.',
+    description: 'How VOXJAQ handles enquiry data, cookies and website analytics, and how to request deletion.',
+  },
+  '/terms': {
+    crumb: 'Terms of use',
+    title: 'Terms of Use | VOXJAQ',
+    description: 'The terms that apply to using the VOXJAQ website.',
   },
 };
 

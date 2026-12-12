@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import Button from './Button.jsx';
 import { services } from '../data/services.js';
 import { trackEvent } from '../lib/analytics.js';
@@ -14,6 +14,33 @@ import styles from './ContactForm.module.css';
 const FORM_ID = import.meta.env.VITE_FORMSPREE_FORM_ID || '';
 const ENDPOINT = FORM_ID ? `https://formspree.io/f/${FORM_ID}` : '';
 const MIN_FILL_MS = 3000;
+const COOLDOWN_MS = 60_000; // one enquiry per minute from this browser
+const DRAFT_KEY = 'voxjaq-enquiry-draft';
+const DRAFT_FIELDS = ['name', 'email', 'phone', 'service', 'description', 'budget', 'timeline'];
+
+const storage = {
+  get(k) {
+    try {
+      return localStorage.getItem(k);
+    } catch {
+      return null;
+    }
+  },
+  set(k, v) {
+    try {
+      localStorage.setItem(k, v);
+    } catch {
+      /* storage unavailable (private mode): autosave silently off */
+    }
+  },
+  remove(k) {
+    try {
+      localStorage.removeItem(k);
+    } catch {
+      /* ignore */
+    }
+  },
+};
 
 const serviceOptions = [
   ...services.map((s) => ({ value: s.id, label: s.name })),
@@ -34,6 +61,7 @@ function validate(v) {
   if (!/^[+\d\s()-]+$/.test(v.phone) || digits.length < 7 || digits.length > 15)
     e.phone = 'Please enter a valid phone or WhatsApp number, including country code if outside Ghana.';
   if (!v.service) e.service = 'Please choose the service you need.';
+  if (!v.consent) e.consent = 'Please confirm we may use your details to reply to this enquiry.';
   if (v.description.length < 20) e.description = 'Please describe your project in a little more detail (at least 20 characters).';
   return e;
 }
@@ -45,6 +73,8 @@ export default function ContactForm() {
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState('');
   const startedAt = useRef(Date.now());
+  const [draftRestored, setDraftRestored] = useState(false);
+  const saveTimer = useRef();
   const tracked = useRef(false);
   const summaryRef = useRef(null);
   const formRef = useRef(null);
@@ -52,11 +82,49 @@ export default function ContactForm() {
 
   // Apply ?service= after mount: prerendered HTML has no query string, and
   // hydration does not update defaultValue.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (preset && serviceRef.current && !serviceRef.current.value) serviceRef.current.value = preset;
   }, [preset]);
 
+  // Restore a saved draft (kept only in this browser) after mount.
+  useEffect(() => {
+    const raw = storage.get(DRAFT_KEY);
+    if (!raw || !formRef.current) return;
+    try {
+      const draft = JSON.parse(raw);
+      let any = false;
+      DRAFT_FIELDS.forEach((k) => {
+        const el = formRef.current.elements[k];
+        if (el && draft[k] && !el.value) {
+          el.value = draft[k];
+          any = true;
+        }
+      });
+      setDraftRestored(any);
+    } catch {
+      storage.remove(DRAFT_KEY);
+    }
+  }, []);
+
+  const saveDraft = () => {
+    clearTimeout(saveTimer.current);
+    saveTimer.current = setTimeout(() => {
+      const f = formRef.current;
+      if (!f) return;
+      const draft = Object.fromEntries(DRAFT_FIELDS.map((k) => [k, f.elements[k]?.value || '']));
+      if (Object.values(draft).some(Boolean)) storage.set(DRAFT_KEY, JSON.stringify(draft));
+    }, 400);
+  };
+
+  const clearDraft = () => {
+    storage.remove(DRAFT_KEY);
+    formRef.current?.reset();
+    setDraftRestored(false);
+    setErrors({});
+  };
+
   const onFirstInput = () => {
+    saveDraft();
     if (!tracked.current) {
       tracked.current = true;
       trackEvent('form_start', { form: 'contact' });
@@ -66,6 +134,7 @@ export default function ContactForm() {
   async function onSubmit(ev) {
     ev.preventDefault();
     const fd = new FormData(ev.currentTarget);
+    const consent = fd.get('consent') === 'yes';
     const values = Object.fromEntries(
       ['name', 'email', 'phone', 'service', 'description', 'budget', 'timeline', '_gotcha'].map((k) => [
         k,
@@ -73,7 +142,7 @@ export default function ContactForm() {
       ]),
     );
 
-    const found = validate(values);
+    const found = validate({ ...values, consent });
     setErrors(found);
     setServerError('');
     if (Object.keys(found).length) {
@@ -84,6 +153,13 @@ export default function ContactForm() {
     // Bots: filled the hidden field, or submitted implausibly fast. Pretend success.
     if (values._gotcha || Date.now() - startedAt.current < MIN_FILL_MS) {
       setStatus('success');
+      return;
+    }
+
+    const last = Number(storage.get('voxjaq-enquiry-sent') || 0);
+    if (Date.now() - last < COOLDOWN_MS) {
+      setStatus('error');
+      setServerError('Your previous enquiry was just sent. Please wait a minute before sending another.');
       return;
     }
 
@@ -109,6 +185,7 @@ export default function ContactForm() {
           timeline: values.timeline || 'Not specified',
           _subject: `New enquiry: ${serviceLabel} from ${values.name}`,
           _replyto: values.email,
+          consent: 'Agreed to privacy notice',
           _gotcha: values._gotcha,
         }),
       });
@@ -118,6 +195,8 @@ export default function ContactForm() {
       }
       setStatus('success');
       formRef.current?.reset();
+      storage.remove(DRAFT_KEY);
+      storage.set('voxjaq-enquiry-sent', String(Date.now()));
       trackEvent('generate_lead', { form: 'contact', service: values.service });
     } catch (err) {
       setStatus('error');
@@ -156,7 +235,15 @@ export default function ContactForm() {
     ) : null;
 
   return (
-    <form ref={formRef} className={styles.form} onSubmit={onSubmit} onInput={onFirstInput} noValidate>
+    <form ref={formRef} className={styles.form} onSubmit={onSubmit} onInput={onFirstInput} onChange={saveDraft} noValidate>
+      {draftRestored && (
+        <p className={styles.draft} role="status">
+          We restored the details you started typing earlier.{' '}
+          <button type="button" onClick={clearDraft}>
+            Clear form
+          </button>
+        </p>
+      )}
       {errorList.length > 0 && (
         <div className={styles.summary} role="alert" tabIndex={-1} ref={summaryRef}>
           <p>Please correct the following:</p>
@@ -232,6 +319,15 @@ export default function ContactForm() {
             ))}
           </select>
         </div>
+      </div>
+
+      <div className={styles.consent}>
+        <input type="checkbox" id="f-consent" name="consent" value="yes" required aria-invalid={errors.consent ? true : undefined} aria-describedby={errors.consent ? 'e-consent' : undefined} />
+        <label htmlFor="f-consent">
+          I agree that VOXJAQ may use these details to reply to my enquiry, as described in the{' '}
+          <Link to="/privacy">privacy notice</Link>.
+        </label>
+        <Err name="consent" />
       </div>
 
       {/* Honeypot: hidden from people, often filled by bots. */}

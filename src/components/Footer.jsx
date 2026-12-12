@@ -74,8 +74,10 @@ export default function Footer() {
         <p>
           © {year} {site.name}. All rights reserved.
         </p>
-        <p>
-          <Link to="/privacy">Privacy notice</Link>
+        <p className={styles.legal}>
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/privacy#cookies">Cookies</Link>
+          <Link to="/terms">Terms</Link>
         </p>
       </div>
     </footer>

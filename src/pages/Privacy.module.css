@@ -15,3 +15,12 @@
   flex-wrap: wrap;
   gap: var(--s-3);
 }
+
+.list {
+  display: grid;
+  gap: var(--s-3);
+  padding-left: 1.2rem;
+}
+.prose code {
+  font-size: 0.9em;
+}
