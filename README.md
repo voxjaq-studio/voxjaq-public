@@ -75,6 +75,7 @@ None of these are secrets. They are public identifiers that are embedded in the 
 | `VITE_FORMSPREE_FORM_ID` | Formspree form ID. Without it the form shows a "not connected" message and never pretends to submit. |
 | `VITE_GA_MEASUREMENT_ID` | GA4 ID (`G-…`). Analytics and the consent banner are off when empty. |
 | `VITE_GSC_VERIFICATION` | Optional Search Console HTML-tag verification code. |
+| `BASE_PATH` | Build-time only. Serve from a subpath, e.g. `/voxjaq-public/`. Set automatically by the GitHub Pages workflow. |
 
 ## Contact form
 
@@ -117,6 +118,17 @@ Recommended: **Cloudflare Pages** or **Netlify** (both free, HTTPS, preview depl
 | Environment variables | as above |
 
 `public/_headers` sets security headers (CSP, HSTS, nosniff, frame protection) and long-term caching for hashed assets on both platforms. Both platforms serve `404.html` for unknown paths automatically.
+
+### GitHub Pages
+
+`.github/workflows/deploy-pages.yml` builds and deploys on every push to `main`. To enable it:
+
+1. The repository must be **public**, or the account must be on a paid GitHub plan (Pages is not available for private repositories on the free plan).
+2. Go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+3. Optionally add `VITE_FORMSPREE_FORM_ID`, `VITE_GA_MEASUREMENT_ID` and `VITE_GSC_VERIFICATION` under **Settings → Secrets and variables → Actions → Variables**.
+4. Re-run the workflow from the **Actions** tab, or push a commit.
+
+The site is then served at `https://voxjaq-studio.github.io/voxjaq-public/`. The workflow reads the base path and URL from the Pages configuration, so adding a custom domain later needs no code changes. Limitations compared with Netlify or Cloudflare Pages: `_headers` is ignored (no CSP or custom caching), and `robots.txt` only takes effect at a domain root, so it is not honoured under the `/voxjaq-public/` subpath.
 
 ### Branches
 

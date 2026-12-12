@@ -15,7 +15,7 @@ const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
-const { render, allRoutes, site } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
+const { render, allRoutes, site, base } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
 
 if (site.url.includes('REPLACE-WITH-DOMAIN')) {
   console.warn('\n⚠  VITE_SITE_URL is not set. Canonical URLs and the sitemap use a placeholder domain.\n');
@@ -26,7 +26,7 @@ if (site.url.includes('REPLACE-WITH-DOMAIN')) {
 const fontPreloads = fs
   .readdirSync(path.join(dist, 'assets'))
   .filter((f) => /^(sora|inter)-latin-wght-normal-.*\.woff2$/.test(f))
-  .map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin>`)
+  .map((f) => `<link rel="preload" href="${base}assets/${f}" as="font" type="font/woff2" crossorigin>`)
   .join('\n    ');
 
 const verification = process.env.VITE_GSC_VERIFICATION;

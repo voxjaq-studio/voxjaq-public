@@ -46,7 +46,14 @@ export function allRoutes() {
   return [...Object.keys(pages), ...projects.map((p) => `/portfolio/${p.slug}`)];
 }
 
-const abs = (path) => (/^https?:/.test(path) ? path : `${site.url}${path}`);
+// site.url may include a subpath (e.g. GitHub Pages). Paths of imported assets
+// already carry that base, so they are joined to the origin instead.
+const BASE = import.meta.env.BASE_URL;
+const abs = (path) => {
+  if (/^https?:/.test(path)) return path;
+  if (BASE !== '/' && path.startsWith(BASE)) return new URL(site.url).origin + path;
+  return `${site.url}${path}`;
+};
 
 const organisation = () => ({
   '@type': 'ProfessionalService',
