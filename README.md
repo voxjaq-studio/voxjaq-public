@@ -65,7 +65,7 @@ Contact details set to `null` are **hidden**, not shown as placeholders. WhatsAp
 
 Until at least one project exists, the Portfolio page shows a "being prepared" message and the Home page hides its portfolio section.
 
-Current entries: the VOXJAQ website (in-house, live) and two **sample imagery** placeholders, Contemporary Residence and Timber House, which use free Pexels stock photos and are labelled as not VOXJAQ work. Replace them with your own renders or client work as soon as it is available, then delete `src/assets/projects/sample-*` and `src/assets/projects/stock`.
+Current entries: the Three-Storey Apartment Building (VOXJAQ 3D visualisation), the VOXJAQ website (in-house, live) and two **sample imagery** placeholders, Contemporary Residence and Timber House, which use free Pexels stock photos and are labelled as not VOXJAQ work. Replace them with your own renders or client work as soon as it is available, then delete `src/assets/projects/sample-*` and `src/assets/projects/stock`.
 
 ## Hero video and images
 

@@ -19,7 +19,7 @@ export default function Portfolio() {
       <PageHeader
         eyebrow="Portfolio"
         title="Selected work."
-        lead="Websites and 3D architectural visualisation. Every project is labelled: client, in-house or sample imagery."
+        lead="Websites and 3D architectural visualisation. Every project is labelled, and stock-photo samples are marked clearly."
       />
 
       <section className={styles.body}>

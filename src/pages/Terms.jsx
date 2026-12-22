@@ -29,7 +29,7 @@ export default function Terms() {
 
           <h2>Portfolio and sample imagery</h2>
           <p>
-            Projects are labelled as client, in-house or sample imagery. Sample entries use free stock photography from
+            Projects are labelled as VOXJAQ, client, in-house or sample imagery. Sample entries use free stock photography from
             Pexels as placeholders. They are not VOXJAQ projects and do not represent work carried out by VOXJAQ.
           </p>
 
