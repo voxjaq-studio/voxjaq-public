@@ -173,8 +173,8 @@ The site is then served at `https://voxjaq-studio.github.io/voxjaq-public/`. The
 ## Information still needed before launch
 
 - [ ] **Domain** → set `VITE_SITE_URL`
-- [ ] **Business email address** → `src/data/site.js`
-- [ ] **WhatsApp number** → `src/data/site.js`
+- [x] **Business email address** → `src/data/site.js`
+- [x] **WhatsApp number** → `src/data/site.js`
 - [ ] **Social media links**, if any → `src/data/site.js`
 - [ ] **Formspree form ID**
 - [ ] **GA4 measurement ID**

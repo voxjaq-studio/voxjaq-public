@@ -22,10 +22,10 @@ export const site = {
   // Production URL, set per deployment via VITE_SITE_URL (no trailing slash).
   url: (env.VITE_SITE_URL || 'https://REPLACE-WITH-DOMAIN.example').replace(/\/$/, ''),
 
-  // ---- Contact details: TO BE SUPPLIED ----
-  email: null, // e.g. 'hello@yourdomain.com'
+  // ---- Contact details ----
+  email: 'voxjaq@gmail.com',
   // WhatsApp number in international format, digits only, no '+' (e.g. '233XXXXXXXXX').
-  whatsapp: null,
+  whatsapp: '233248612184', // 024 861 2184
   whatsappMessage: 'Hello VOXJAQ, I would like to discuss a project.',
   // e.g. [{ label: 'LinkedIn', href: 'https://www.linkedin.com/company/...' }]
   social: [],
