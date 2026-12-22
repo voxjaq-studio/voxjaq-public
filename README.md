@@ -85,7 +85,8 @@ None of these are secrets. They are public identifiers that are embedded in the 
 | --- | --- |
 | `VITE_SITE_URL` | Production URL, e.g. `https://www.example.com`. **Required for launch**: used for canonical URLs, sitemap, Open Graph and structured data. |
 | `VITE_FORMSPREE_FORM_ID` | Optional override of the Formspree form ID. The live ID `mbgyzevn` is the default. |
-| `VITE_GA_MEASUREMENT_ID` | GA4 ID (`G-…`). Analytics and the consent banner are off when empty. |
+| `VITE_GTM_ID` | Tag Manager container. Default `GTM-5Q3Z2CRL`; set to an empty value to turn analytics and the consent banner off. |
+| `VITE_GA_MEASUREMENT_ID` | Optional GA4 ID (`G-…`) loaded directly, only used when `VITE_GTM_ID` is empty. |
 | `VITE_GSC_VERIFICATION` | Optional Search Console HTML-tag verification code. |
 | `BASE_PATH` | Build-time only. Serve from a subpath, e.g. `/voxjaq-public/`. Set automatically by the GitHub Pages workflow. |
 
@@ -103,13 +104,20 @@ Visitors must tick a consent box (linked to the Privacy notice) before sending. 
 
 Tested: validation messages, the consent box, draft restore, duplicate blocking, preselecting the service from `/contact?service=…`, a successful submission (payload checked), honeypot blocking, and the server-error message.
 
-## Analytics (GA4) and consent
+## Analytics (Google Tag Manager) and consent
 
-- GA4 loads **only** if `VITE_GA_MEASUREMENT_ID` is set **and** the visitor accepts the consent banner. Consent Mode v2 defaults keep ad storage denied.
-- Visitors can change their choice on the Privacy page.
-- Page views are sent on every client-side navigation.
-- Events: `whatsapp_click`, `email_click`, `cta_click`, `form_start` and `generate_lead` (successful enquiry) and `share`. In GA4, mark `generate_lead` and `whatsapp_click` as **key events**.
-- Traffic sources and device categories are reported by GA4 automatically.
+- The site uses Tag Manager container **GTM-5Q3Z2CRL** (default in `src/lib/analytics.js`; `VITE_GTM_ID` overrides it).
+- Nothing loads until the visitor clicks **Accept** in the consent banner. Consent Mode v2 keeps ad storage, ad user data and ad personalisation denied. Visitors can change their choice on the Privacy page.
+- Site events are pushed to the data layer as custom events: `whatsapp_click`, `email_click`, `cta_click`, `form_start`, `generate_lead` (successful enquiry) and `share`, with a `location`, `service` or `method` parameter.
+
+**Set up GA4 inside Tag Manager (tagmanager.google.com):**
+1. In Google Analytics, create a GA4 property and a web data stream for the site. Copy the measurement ID (`G-…`). In the stream's **Enhanced measurement** settings, keep **Page views → Page changes based on browser history events** on, so page changes inside the site are counted.
+2. In Tag Manager: **Tags → New → Google Tag**, tag ID = the `G-…` ID, trigger **Initialization – All Pages**.
+3. **Tags → New → Google Analytics: GA4 Event**, measurement ID = the same `G-…`, event name `{{Event}}`. Trigger: **Custom Event**, event name `whatsapp_click|email_click|cta_click|form_start|generate_lead|share` with **Use regex matching** ticked. Under **Event parameters** add `location`, `service` and `method` as Data Layer Variables.
+4. **Submit → Publish** the container.
+5. In GA4, mark `generate_lead` and `whatsapp_click` as **key events**.
+
+The site's Content Security Policy allows Google Tag Manager and Google Analytics only. Other tags added in Tag Manager (for example Facebook or Hotjar) are blocked until their domains are added to the CSP in `index.html` and `public/_headers`.
 
 ## SEO and search
 
@@ -192,7 +200,7 @@ The site is live at **https://voxjaq-public.voxjaq.workers.dev** (Cloudflare Wor
 - [x] **WhatsApp number** → `src/data/site.js`
 - [ ] **Social media links**, if any → `src/data/site.js`
 - [x] **Formspree form ID** (`mbgyzevn`, default in `src/components/ContactForm.jsx`)
-- [ ] **GA4 measurement ID**
+- [x] **Google Tag Manager**: GTM-5Q3Z2CRL (configure GA4 inside the container, see Analytics)
 - [ ] **Portfolio projects and 3D imagery**: your own renders or client work to replace the stock-photo sample entries
 - [ ] **Approved vision and mission wording**: current text in `src/pages/About.jsx` is a draft based on the value proposition
 - [ ] **Privacy notice and Terms review**: `src/pages/Privacy.jsx` and `src/pages/Terms.jsx` are plain-language starting points, not legal advice. Confirm the commitments they make: enquiries deleted within 12 months, and requests answered within 30 days
