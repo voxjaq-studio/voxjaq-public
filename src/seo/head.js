@@ -71,6 +71,7 @@ const organisation = () => ({
   slogan: site.tagline,
   areaServed: site.areaServed,
   ...(site.email && { email: site.email }),
+  ...(site.whatsapp && { telephone: `+${site.whatsapp}` }),
   ...(site.social.length && { sameAs: site.social.map((s) => s.href) }),
   knowsAbout: ['Web development', '3D architectural modelling', 'Architectural visualisation'],
 });
