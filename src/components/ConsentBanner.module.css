@@ -22,3 +22,60 @@
 .actions > * {
   flex: 1;
 }
+
+/* Confirmation shown after Accept / Decline */
+.toast {
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--s-4) var(--s-4) var(--s-5);
+  animation: toast-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.toast p {
+  margin: 0;
+}
+.toast strong {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--navy);
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--emerald);
+  color: var(--white);
+}
+.toast[data-state='denied'] {
+  border-left-color: var(--navy);
+}
+.toast[data-state='denied'] .icon {
+  background: var(--navy);
+}
+.close {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--navy);
+  cursor: pointer;
+}
+.close:hover {
+  background: rgba(16, 26, 43, 0.06);
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
