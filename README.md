@@ -83,7 +83,7 @@ None of these are secrets. They are public identifiers that are embedded in the 
 | Variable | Purpose |
 | --- | --- |
 | `VITE_SITE_URL` | Production URL, e.g. `https://www.example.com`. **Required for launch**: used for canonical URLs, sitemap, Open Graph and structured data. |
-| `VITE_FORMSPREE_FORM_ID` | Formspree form ID. Without it the form shows a "not connected" message and never pretends to submit. |
+| `VITE_FORMSPREE_FORM_ID` | Optional override of the Formspree form ID. The live ID `mbgyzevn` is the default. |
 | `VITE_GA_MEASUREMENT_ID` | GA4 ID (`G-…`). Analytics and the consent banner are off when empty. |
 | `VITE_GSC_VERIFICATION` | Optional Search Console HTML-tag verification code. |
 | `BASE_PATH` | Build-time only. Serve from a subpath, e.g. `/voxjaq-public/`. Set automatically by the GitHub Pages workflow. |
@@ -176,7 +176,7 @@ The site is then served at `https://voxjaq-studio.github.io/voxjaq-public/`. The
 - [x] **Business email address** → `src/data/site.js`
 - [x] **WhatsApp number** → `src/data/site.js`
 - [ ] **Social media links**, if any → `src/data/site.js`
-- [ ] **Formspree form ID**
+- [x] **Formspree form ID** (`mbgyzevn`, default in `src/components/ContactForm.jsx`)
 - [ ] **GA4 measurement ID**
 - [ ] **Portfolio projects and 3D imagery**: your own renders or client work to replace the stock-photo sample entries
 - [ ] **Approved vision and mission wording**: current text in `src/pages/About.jsx` is a draft based on the value proposition
