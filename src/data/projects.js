@@ -34,6 +34,10 @@ import webMobile from '../assets/projects/voxjaq-website/mobile.webp';
 import webServices from '../assets/projects/voxjaq-website/services.webp';
 import webProject from '../assets/projects/voxjaq-website/project-page.webp';
 import webPortfolio from '../assets/projects/voxjaq-website/portfolio-contact.webp';
+import aptExterior from '../assets/projects/apartment-building/exterior.webp';
+import aptEntrance from '../assets/projects/apartment-building/entrance.webp';
+import aptTower from '../assets/projects/apartment-building/stair-tower.webp';
+import aptRoof from '../assets/projects/apartment-building/roof-terrace.webp';
 // Sample projects use free stock photography from Pexels (pexels.com/license)
 // as placeholders. Replace them with VOXJAQ's own renders when available.
 import resFront from '../assets/projects/sample-residence/front.webp';
@@ -48,6 +52,26 @@ import timDetail from '../assets/projects/sample-timber-house/detail.webp';
 import timInterior from '../assets/projects/sample-timber-house/interior.webp';
 
 export const projects = [
+  {
+    slug: 'apartment-building',
+    name: 'Three-Storey Apartment Building',
+    type: 'voxjaq',
+    category: 'Residential apartments',
+    service: '3d-architectural-visualisation',
+    summary: 'Photorealistic exterior visualisation of a three-storey apartment block with balconies and a roof terrace.',
+    objective:
+      'Show how the finished building will look in its setting: a brick-clad stair tower between rendered apartment blocks, recessed balconies, a railed roof terrace with planters, and the landscaped forecourt and parking.',
+    servicesProvided: ['3D modelling', 'Materials and lighting', 'Exterior visualisation', 'Rendering'],
+    cover: {
+      src: aptExterior,
+      alt: 'Rendered three-storey apartment building with brick and cream facades, balconies, a roof terrace and cars parked beside a lawn',
+    },
+    gallery: [
+      { src: aptEntrance, alt: 'Ground floor of the apartment building with the glazed main entrance, windows and potted plants' },
+      { src: aptTower, alt: 'Brick-clad stair tower with a tall vertical window between the apartment blocks' },
+      { src: aptRoof, alt: 'Roof terrace with black railings and potted palms above a brick-framed balcony' },
+    ],
+  },
   {
     slug: 'voxjaq-website',
     name: 'VOXJAQ Website',
@@ -109,6 +133,7 @@ export const projects = [
 
 export const projectTypeLabel = {
   client: 'Client project',
+  voxjaq: 'VOXJAQ project',
   studio: 'In-house project',
   sample: 'Sample imagery',
 };

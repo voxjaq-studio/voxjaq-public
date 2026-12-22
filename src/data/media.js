@@ -6,11 +6,10 @@ import webCover from '../assets/projects/voxjaq-website/cover.webp';
 import webMobile from '../assets/projects/voxjaq-website/mobile.webp';
 import webServices from '../assets/projects/voxjaq-website/services.webp';
 import webPortfolio from '../assets/projects/voxjaq-website/portfolio-contact.webp';
-// Stock photography from Pexels (free licence), used as placeholders.
-import resFront from '../assets/projects/sample-residence/front.webp';
-import resPlan from '../assets/projects/sample-residence/plan.webp';
-import cad from '../assets/projects/stock/cad.webp';
-import review from '../assets/projects/stock/review.webp';
+import aptExterior from '../assets/projects/apartment-building/exterior.webp';
+import aptEntrance from '../assets/projects/apartment-building/entrance.webp';
+import aptTower from '../assets/projects/apartment-building/stair-tower.webp';
+import aptRoof from '../assets/projects/apartment-building/roof-terrace.webp';
 
 export const serviceImages = {
   'web-development': {
@@ -18,8 +17,8 @@ export const serviceImages = {
     alt: 'A responsive website shown on a desktop browser and a phone',
   },
   '3d-architectural-visualisation': {
-    src: resFront,
-    alt: 'Modern two-storey house with a flat roof and wood panelling',
+    src: aptExterior,
+    alt: 'VOXJAQ render of a three-storey apartment building with balconies and a roof terrace',
   },
 };
 
@@ -30,8 +29,8 @@ export const serviceGalleries = {
     { src: webPortfolio, alt: 'A portfolio page on desktop and an enquiry form on a phone' },
   ],
   '3d-architectural-visualisation': [
-    { src: resPlan, alt: 'Paper floor plan with room layouts and measurements' },
-    { src: cad, alt: 'Architect drawing a house elevation in CAD software on two monitors' },
-    { src: review, alt: 'Two people reviewing a 3D model of a house on a laptop' },
+    { src: aptEntrance, alt: 'Rendered ground floor and main entrance of an apartment building' },
+    { src: aptTower, alt: 'Rendered brick stair tower with a tall vertical window' },
+    { src: aptRoof, alt: 'Rendered roof terrace with railings and potted palms' },
   ],
 };
