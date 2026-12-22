@@ -19,8 +19,9 @@ export const site = {
     'VOXJAQ is a founder-led digital design and technology studio offering web development and 3D architectural modelling and visualisation for clients in Ghana and internationally.',
   areaServed: ['Ghana', 'International'],
 
-  // Production URL, set per deployment via VITE_SITE_URL (no trailing slash).
-  url: (env.VITE_SITE_URL || 'https://REPLACE-WITH-DOMAIN.example').replace(/\/$/, ''),
+  // Production URL (no trailing slash). VITE_SITE_URL overrides it, e.g. once
+  // a custom domain is connected.
+  url: (env.VITE_SITE_URL || 'https://voxjaq-public.voxjaq.workers.dev').replace(/\/$/, ''),
 
   // ---- Contact details ----
   email: 'voxjaq@gmail.com',

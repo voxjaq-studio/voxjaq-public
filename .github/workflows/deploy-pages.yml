@@ -1,8 +1,8 @@
-name: Deploy to GitHub Pages
+name: GitHub Pages redirect
 
 on:
   push:
-    branches: [main, claude/kind-lovelace-vbwcbn]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -23,26 +23,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - id: pages
         uses: actions/configure-pages@v5
 
-      - run: npm ci
-
-      # base_path is '/voxjaq-public' for the github.io URL, or '' with a custom domain.
-      - run: npm run build
-        env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
-          VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}
-          # Optional: set these under Settings → Secrets and variables → Actions → Variables.
-          VITE_FORMSPREE_FORM_ID: ${{ vars.VITE_FORMSPREE_FORM_ID }}
-          VITE_GA_MEASUREMENT_ID: ${{ vars.VITE_GA_MEASUREMENT_ID }}
-          VITE_GSC_VERIFICATION: ${{ vars.VITE_GSC_VERIFICATION }}
+      # The live site is on Cloudflare; github.io only redirects there.
+      - run: node scripts/gh-pages-redirect.js https://voxjaq-public.voxjaq.workers.dev "${{ steps.pages.outputs.base_path }}"
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: dist-redirect
 
   deploy:
     needs: build
