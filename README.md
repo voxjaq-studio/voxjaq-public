@@ -132,6 +132,10 @@ Recommended: **Cloudflare Pages** or **Netlify** (both free, HTTPS, preview depl
 
 `index.html` also carries a Content Security Policy meta tag, so the core policy applies on any host. `public/_headers` sets the full security headers (CSP, HSTS, nosniff, frame protection) and long-term caching for hashed assets on both platforms. Both platforms serve `404.html` for unknown paths automatically.
 
+### Cloudflare Workers (static assets)
+
+If the project was created under **Workers** (its deploy command is `npx wrangler deploy`), `wrangler.jsonc` in the repository tells Wrangler to upload `dist/` as static assets. It serves `404.html` for unknown paths and honours `_headers`. Without the file, Wrangler's auto-setup adds a Vite plugin that breaks the prerender step. Set `VITE_SITE_URL` under **Settings → Build → Variables and secrets** (build variables, not runtime ones), using the `https://….workers.dev` address or your custom domain.
+
 ### Cloudflare Pages (recommended)
 
 1. Sign in at dash.cloudflare.com, then go to **Workers & Pages → Create → Pages → Connect to Git**.

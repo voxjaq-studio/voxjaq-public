@@ -1,0 +1,14 @@
+// Cloudflare Workers static-assets config. Cloudflare runs `npm run build`,
+// then `npx wrangler deploy` uploads the prerendered site in dist/.
+// Having this file stops Wrangler's auto-setup, which would add a Vite
+// plugin that breaks the prerender step.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "voxjaq-public",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
