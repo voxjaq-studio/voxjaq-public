@@ -4,6 +4,7 @@ import { site } from '../data/site.js';
 import planImg from '../assets/projects/stock/plan-detail.webp';
 import modelImg from '../assets/projects/stock/model.webp';
 import styles from './About.module.css';
+import Img from '../components/Img.jsx';
 
 /*
  * NOTE FOR REVIEW: the vision and mission below are drafted from the approved
@@ -75,11 +76,11 @@ export default function About() {
 
       <div className={`container ${styles.pair}`}>
         <figure data-reveal>
-          <img src={planImg} alt="Close-up of a 2D architectural floor plan drawing" loading="lazy" decoding="async" />
+          <Img sizes="(min-width: 48rem) 50vw, 100vw" src={planImg} alt="Close-up of a 2D architectural floor plan drawing" loading="lazy" decoding="async" />
           <figcaption>01 · Drawing</figcaption>
         </figure>
         <figure data-reveal>
-          <img src={modelImg} alt="Architect measuring a white architectural scale model" loading="lazy" decoding="async" />
+          <Img sizes="(min-width: 48rem) 50vw, 100vw" src={modelImg} alt="Architect measuring a white architectural scale model" loading="lazy" decoding="async" />
           <figcaption>02 · Model</figcaption>
         </figure>
       </div>
