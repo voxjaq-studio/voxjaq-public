@@ -9,3 +9,4 @@ dist-ssr
 
 # Cloudflare
 .wrangler/
+dist-redirect/

@@ -105,8 +105,8 @@ export const projects = [
     objective:
       'Present VOXJAQ’s two services clearly, show work through large images rather than long text, and turn visitors into enquiries on any device.',
     servicesProvided: ['Design', 'Frontend development', 'SEO foundations', 'Deployment'],
-    technologies: ['React', 'Vite', 'CSS Modules', 'GitHub Pages'],
-    liveUrl: 'https://voxjaq-studio.github.io/voxjaq-public/',
+    technologies: ['React', 'Vite', 'CSS Modules', 'Cloudflare'],
+    liveUrl: 'https://voxjaq-public.voxjaq.workers.dev/',
     cover: { src: webCover, alt: 'VOXJAQ homepage shown on a desktop browser and a phone' },
     gallery: [
       { src: webMobile, alt: 'Three phone screens: the homepage, the open menu and the portfolio' },

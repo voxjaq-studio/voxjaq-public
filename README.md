@@ -148,16 +148,13 @@ If the project was created under **Workers** (its deploy command is `npx wrangle
 
 After moving, add the new address to Formspree's allowed domains (if used) and Google Search Console. The GitHub Pages copy can stay as a backup; its canonical tags point to its own address, so set `VITE_SITE_URL` on both to the main address if you keep both live.
 
-### GitHub Pages
+### Live site: Cloudflare
 
-`.github/workflows/deploy-pages.yml` builds and deploys on every push to `main`. To enable it:
+The site is live at **https://voxjaq-public.voxjaq.workers.dev** (Cloudflare Workers, built from `main` on every push). That address is the default `site.url` in `src/data/site.js`, used for canonical links, the sitemap and structured data. When a custom domain is connected, set `VITE_SITE_URL` in Cloudflare's build variables (or change the default) and redeploy.
 
-1. The repository must be **public**, or the account must be on a paid GitHub plan (Pages is not available for private repositories on the free plan).
-2. Go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-3. Optionally add `VITE_FORMSPREE_FORM_ID`, `VITE_GA_MEASUREMENT_ID` and `VITE_GSC_VERIFICATION` under **Settings → Secrets and variables → Actions → Variables**.
-4. Re-run the workflow from the **Actions** tab, or push a commit.
+### GitHub Pages (redirect only)
 
-The site is then served at `https://voxjaq-studio.github.io/voxjaq-public/`. The workflow reads the base path and URL from the Pages configuration, so adding a custom domain later needs no code changes. Limitations compared with Netlify or Cloudflare Pages: `_headers` is ignored. The CSP meta tag still applies and `github.io` already forces HTTPS, but clickjacking protection (`frame-ancestors`/`X-Frame-Options`) and custom caching are unavailable, and `robots.txt` only takes effect at a domain root, so it is not honoured under the `/voxjaq-public/` subpath.
+`.github/workflows/deploy-pages.yml` no longer publishes a copy of the site. On every push to `main` it publishes a small page (`scripts/gh-pages-redirect.js`) that sends any `voxjaq-studio.github.io/voxjaq-public/...` link to the same page on Cloudflare. Search engines are told not to index it, so only one copy of the site exists.
 
 ### Branches
 
@@ -188,7 +185,8 @@ The site is then served at `https://voxjaq-studio.github.io/voxjaq-public/`. The
 
 ## Information still needed before launch
 
-- [ ] **Domain** → set `VITE_SITE_URL`
+- [x] **Hosting**: Cloudflare, https://voxjaq-public.voxjaq.workers.dev
+- [ ] **Custom domain** (optional) → connect in Cloudflare, then set `VITE_SITE_URL`
 - [x] **Business email address** → `src/data/site.js`
 - [x] **WhatsApp number** → `src/data/site.js`
 - [ ] **Social media links**, if any → `src/data/site.js`
