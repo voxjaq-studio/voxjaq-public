@@ -11,7 +11,8 @@ import styles from './ContactForm.module.css';
  * Spam protection: honeypot field (_gotcha), a minimum fill time, and
  * Formspree's server-side spam filtering.
  */
-const FORM_ID = import.meta.env.VITE_FORMSPREE_FORM_ID || '';
+// VOXJAQ's live form (public endpoint). VITE_FORMSPREE_FORM_ID overrides it, e.g. for testing.
+const FORM_ID = import.meta.env.VITE_FORMSPREE_FORM_ID || 'mbgyzevn';
 const ENDPOINT = FORM_ID ? `https://formspree.io/f/${FORM_ID}` : '';
 const MIN_FILL_MS = 3000;
 const COOLDOWN_MS = 60_000; // one enquiry per minute from this browser
