@@ -34,6 +34,10 @@ import webMobile from '../assets/projects/voxjaq-website/mobile.webp';
 import webServices from '../assets/projects/voxjaq-website/services.webp';
 import webProject from '../assets/projects/voxjaq-website/project-page.webp';
 import webPortfolio from '../assets/projects/voxjaq-website/portfolio-contact.webp';
+import gdCover from '../assets/projects/global-docs/cover.webp';
+import gdMobile from '../assets/projects/global-docs/mobile.webp';
+import gdPlan from '../assets/projects/global-docs/plan-trip.webp';
+import gdAbout from '../assets/projects/global-docs/about.webp';
 import aptExterior from '../assets/projects/apartment-building/exterior.webp';
 import aptEntrance from '../assets/projects/apartment-building/entrance.webp';
 import aptTower from '../assets/projects/apartment-building/stair-tower.webp';
@@ -70,6 +74,24 @@ export const projects = [
       { src: aptEntrance, alt: 'Ground floor of the apartment building with the glazed main entrance, windows and potted plants' },
       { src: aptTower, alt: 'Brick-clad stair tower with a tall vertical window between the apartment blocks' },
       { src: aptRoof, alt: 'Roof terrace with black railings and potted palms above a brick-framed balcony' },
+    ],
+  },
+  {
+    slug: 'global-docs',
+    name: 'GlobalDocs',
+    type: 'voxjaq',
+    category: 'Travel agency website',
+    service: 'web-development',
+    summary: 'Website for a private travel agency, with a trip-planning enquiry form and client stories.',
+    objective:
+      'Give a boutique travel agency a calm, premium online presence that explains its personal approach and turns visitors into trip enquiries through a guided planning form.',
+    servicesProvided: ['Web design', 'Website development', 'Trip-planning form', 'Testimonials page', 'Mobile layout'],
+    liveUrl: 'https://global-dox.pages.dev/',
+    cover: { src: gdCover, alt: 'GlobalDocs travel website homepage on a desktop browser and a phone' },
+    gallery: [
+      { src: gdMobile, alt: 'Three phone screens: the GlobalDocs homepage, the open menu and the Plan Your Trip page' },
+      { src: gdPlan, alt: 'Plan Your Trip page with a city skyline photo and the start of the enquiry form' },
+      { src: gdAbout, alt: 'GlobalDocs About page headed Travel is more than movement' },
     ],
   },
   {
