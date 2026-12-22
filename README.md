@@ -127,10 +127,22 @@ Recommended: **Cloudflare Pages** or **Netlify** (both free, HTTPS, preview depl
 | --- | --- |
 | Build command | `npm run build` |
 | Output directory | `dist` |
-| Node version | 20+ |
+| Node version | 22 (set in `.node-version`) |
 | Environment variables | as above |
 
 `index.html` also carries a Content Security Policy meta tag, so the core policy applies on any host. `public/_headers` sets the full security headers (CSP, HSTS, nosniff, frame protection) and long-term caching for hashed assets on both platforms. Both platforms serve `404.html` for unknown paths automatically.
+
+### Cloudflare Pages (recommended)
+
+1. Sign in at dash.cloudflare.com, then go to **Workers & Pages → Create → Pages → Connect to Git**.
+2. Authorise GitHub and choose `voxjaq-studio/voxjaq-public`.
+3. Project name: `voxjaq` (the site becomes `https://voxjaq.pages.dev`; if the name is taken, Cloudflare adds a suffix — use whatever address it shows).
+4. Production branch: `main`. Framework preset: **None**. Build command: `npm run build`. Build output directory: `dist`. Root directory: leave empty.
+5. Under **Environment variables (Production)** add `VITE_SITE_URL` = the exact address from step 3, with `https://` and no trailing slash, e.g. `https://voxjaq.pages.dev`. Leave `BASE_PATH` unset.
+6. **Save and Deploy.** Every push to `main` then redeploys automatically, and other branches get preview links.
+7. Custom domain later: **Custom domains → Set up a domain**, then change `VITE_SITE_URL` to it and choose **Retry deployment**.
+
+After moving, add the new address to Formspree's allowed domains (if used) and Google Search Console. The GitHub Pages copy can stay as a backup; its canonical tags point to its own address, so set `VITE_SITE_URL` on both to the main address if you keep both live.
 
 ### GitHub Pages
 
