@@ -7,6 +7,7 @@ import NotFound from './NotFound.jsx';
 import { projects, getProject, projectTypeLabel } from '../data/projects.js';
 import { services } from '../data/services.js';
 import styles from './ProjectDetail.module.css';
+import Img from '../components/Img.jsx';
 
 export default function ProjectDetail() {
   const { slug } = useParams();
@@ -37,7 +38,7 @@ export default function ProjectDetail() {
 
         {project.cover && (
           <div className={`container ${styles.coverWrap}`}>
-            <img className={styles.cover} src={project.cover.src} alt={project.cover.alt} decoding="async" fetchPriority="high" />
+            <Img className={styles.cover} src={project.cover.src} alt={project.cover.alt} sizes="(min-width: 80rem) 1200px, 100vw" decoding="async" fetchPriority="high" />
             <span className={styles.badge} data-type={project.type}>
               {projectTypeLabel[project.type]}
             </span>
@@ -74,7 +75,7 @@ export default function ProjectDetail() {
           <div className={`container ${styles.gallery}`}>
             {project.gallery.map((img, i) => (
               <figure key={img.src} className={styles.figure} data-wide={i % 3 === 0} data-reveal>
-                <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
+                <Img src={img.src} alt={img.alt} sizes={i % 3 === 0 ? '100vw' : '(min-width: 48rem) 50vw, 100vw'} loading="lazy" decoding="async" />
               </figure>
             ))}
           </div>

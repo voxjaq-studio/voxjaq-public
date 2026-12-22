@@ -8,6 +8,7 @@ import { services, faqs } from '../data/services.js';
 import { projects } from '../data/projects.js';
 import { trackEvent } from '../lib/analytics.js';
 import styles from './Services.module.css';
+import Img from '../components/Img.jsx';
 
 export default function Services() {
   return (
@@ -53,7 +54,7 @@ export default function Services() {
                   </Button>
                 </div>
                 <figure className={styles.figure} data-reveal>
-                  <img src={img.src} alt={img.alt} loading={i ? 'lazy' : undefined} decoding="async" />
+                  <Img src={img.src} alt={img.alt} sizes="(min-width: 56rem) 50vw, 100vw" loading={i ? 'lazy' : undefined} decoding="async" />
                 </figure>
               </div>
 
@@ -87,7 +88,7 @@ export default function Services() {
               {extra.length > 0 && (
                 <div className={styles.strip} data-reveal>
                   {extra.map((g) => (
-                    <img key={g.src} src={g.src} alt={g.alt} loading="lazy" decoding="async" />
+                    <Img key={g.src} src={g.src} alt={g.alt} sizes="(min-width: 48rem) 33vw, 100vw" loading="lazy" decoding="async" />
                   ))}
                 </div>
               )}
@@ -98,7 +99,7 @@ export default function Services() {
                   <div className={styles.exampleGrid}>
                     {related.map((p) => (
                       <Link key={p.slug} to={`/portfolio/${p.slug}`} className={styles.example}>
-                        <img src={p.cover.src} alt={p.cover.alt} loading="lazy" decoding="async" />
+                        <Img src={p.cover.src} alt={p.cover.alt} sizes="(min-width: 48rem) 33vw, 50vw" loading="lazy" decoding="async" />
                         <span>{p.name}</span>
                       </Link>
                     ))}

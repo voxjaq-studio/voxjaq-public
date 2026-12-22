@@ -11,6 +11,7 @@ import { trackEvent } from '../lib/analytics.js';
 import heroVideo from '../assets/video/hero.mp4';
 import heroPoster from '../assets/video/hero-poster.jpg';
 import styles from './Home.module.css';
+import Img from '../components/Img.jsx';
 
 const principles = ['Clear communication', 'Practical solutions', 'Attention to detail', 'Founder-led'];
 
@@ -149,7 +150,7 @@ export default function Home() {
             {services.map((s) => (
               <Link key={s.id} to={`/services#${s.id}`} className={styles.tile} data-reveal>
                 <div className={styles.tileMedia}>
-                  <img src={serviceImages[s.id].src} alt={serviceImages[s.id].alt} loading="lazy" decoding="async" />
+                  <Img src={serviceImages[s.id].src} alt={serviceImages[s.id].alt} sizes="(min-width: 48rem) 50vw, 100vw" loading="lazy" decoding="async" />
                 </div>
                 <div className={styles.tileText}>
                   <span className={styles.tileNo}>{s.number}</span>

@@ -61,7 +61,8 @@ Contact details set to `null` are **hidden**, not shown as placeholders. WhatsAp
 1. Add images to `src/assets/projects/<slug>/` (WebP, ~1600px wide).
 2. Import them at the top of `src/data/projects.js` and add an entry using the template.
 3. Use `type: 'sample'` for any entry that uses stock or placeholder imagery. It is labelled clearly on the card and project page.
-4. Rebuild. The project gets its own page at `/portfolio/<slug>`, is added to the sitemap, and appears on the Home page, the Portfolio grid and the matching service section.
+4. Run `python3 tools/responsive-images.py`. It makes a 900px phone version of each new image, so phones download much smaller files.
+5. Rebuild. The project gets its own page at `/portfolio/<slug>`, is added to the sitemap, and appears on the Home page, the Portfolio grid and the matching service section.
 
 Until at least one project exists, the Portfolio page shows a "being prepared" message and the Home page hides its portfolio section.
 
