@@ -90,10 +90,13 @@ export default function Privacy() {
 
 /** Shows the visitor's current analytics choice and lets them change it. */
 function AnalyticsChoice() {
-  const [choice, setChoice] = useState(getConsent);
+  // Read the stored choice only in the browser, after hydration, so the
+  // prerendered HTML matches the first render.
+  const [choice, setChoice] = useState(null);
 
   useEffect(() => {
     const update = () => setChoice(getConsent());
+    update();
     window.addEventListener('voxjaq-consent', update);
     return () => window.removeEventListener('voxjaq-consent', update);
   }, []);
