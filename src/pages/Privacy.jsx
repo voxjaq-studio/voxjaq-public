@@ -1,8 +1,9 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
 import Button from '../components/Button.jsx';
 import { site } from '../data/site.js';
-import { analyticsEnabled, setConsent } from '../lib/analytics.js';
+import { analyticsEnabled, getConsent, setConsent } from '../lib/analytics.js';
 import styles from './Privacy.module.css';
 
 /*
@@ -34,16 +35,7 @@ export default function Privacy() {
             are viewed and which device types are used. Analytics cookies are set only after you accept them, and you
             can change your choice at any time.
           </p>
-          {analyticsEnabled && (
-            <div className={styles.actions}>
-              <Button variant="outline" onClick={() => setConsent('denied')}>
-                Turn analytics off
-              </Button>
-              <Button variant="dark" onClick={() => setConsent('granted')}>
-                Allow analytics
-              </Button>
-            </div>
-          )}
+          {analyticsEnabled && <AnalyticsChoice />}
 
           <h2 id="cookies">Cookies and browser storage</h2>
           <p>This site does not use advertising cookies. It stores a small amount of information in your browser:</p>
@@ -92,6 +84,45 @@ export default function Privacy() {
           </p>
         </div>
       </section>
+    </>
+  );
+}
+
+/** Shows the visitor's current analytics choice and lets them change it. */
+function AnalyticsChoice() {
+  // Read the stored choice only in the browser, after hydration, so the
+  // prerendered HTML matches the first render.
+  const [choice, setChoice] = useState(null);
+
+  useEffect(() => {
+    const update = () => setChoice(getConsent());
+    update();
+    window.addEventListener('voxjaq-consent', update);
+    return () => window.removeEventListener('voxjaq-consent', update);
+  }, []);
+
+  const choose = (value) => setConsent(value);
+
+  const status =
+    choice === 'granted'
+      ? { tone: 'on', text: 'Analytics is on. Visits to this site are counted, and you can turn this off at any time.' }
+      : choice === 'denied'
+        ? { tone: 'off', text: 'Analytics is off. No analytics cookies are set, and visits are not counted.' }
+        : { tone: 'none', text: 'You have not chosen yet. Analytics stays off until you allow it.' };
+
+  return (
+    <>
+      <div className={styles.actions}>
+        <Button variant="outline" aria-pressed={choice === 'denied'} onClick={() => choose('denied')}>
+          Turn analytics off
+        </Button>
+        <Button variant="dark" aria-pressed={choice === 'granted'} onClick={() => choose('granted')}>
+          Allow analytics
+        </Button>
+      </div>
+      <p className={styles.status} data-tone={status.tone} role="status" aria-live="polite">
+        {status.text}
+      </p>
     </>
   );
 }
