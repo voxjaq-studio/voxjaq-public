@@ -24,3 +24,17 @@
 .prose code {
   font-size: 0.9em;
 }
+
+.status {
+  margin-top: var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border-left: 4px solid var(--line-strong);
+  background: var(--white);
+  font-size: var(--fs-sm);
+}
+.status[data-tone='on'] {
+  border-left-color: var(--emerald);
+}
+.status[data-tone='off'] {
+  border-left-color: var(--navy);
+}
