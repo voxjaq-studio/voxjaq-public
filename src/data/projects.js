@@ -36,7 +36,7 @@ import webProject from '../assets/projects/voxjaq-website/project-page.webp';
 import webPortfolio from '../assets/projects/voxjaq-website/portfolio-contact.webp';
 import gdCover from '../assets/projects/global-docs/cover.webp';
 import gdMobile from '../assets/projects/global-docs/mobile.webp';
-import gdPlan from '../assets/projects/global-docs/plan-trip.webp';
+import gdServices from '../assets/projects/global-docs/services.webp';
 import gdAbout from '../assets/projects/global-docs/about.webp';
 import aptExterior from '../assets/projects/apartment-building/exterior.webp';
 import aptEntrance from '../assets/projects/apartment-building/entrance.webp';
@@ -80,18 +80,18 @@ export const projects = [
     slug: 'global-docs',
     name: 'GlobalDocs',
     type: 'voxjaq',
-    category: 'Travel agency website',
+    category: 'Documentation and travel services website',
     service: 'web-development',
-    summary: 'Website for a private travel agency, with a trip-planning enquiry form and client stories.',
+    summary: 'A website for a Ghana-based documentation and travel service, with a request form for passports, birth certificates, Ghana Card and other documents.',
     objective:
-      'Give a boutique travel agency a calm, premium online presence that explains its personal approach and turns visitors into trip enquiries through a guided planning form.',
-    servicesProvided: ['Web design', 'Website development', 'Trip-planning form', 'Testimonials page', 'Mobile layout'],
+      'Give a documentation and travel service a clear, trustworthy online presence that explains its fair-fee approach and turns visitors into service requests.',
+    servicesProvided: ['Web design', 'Website development', 'Service request form', 'Mobile layout'],
     liveUrl: 'https://global-dox.pages.dev/',
-    cover: { src: gdCover, alt: 'GlobalDocs travel website homepage on a desktop browser and a phone' },
+    cover: { src: gdCover, alt: 'GlobalDocs website homepage on a desktop browser and a phone' },
     gallery: [
-      { src: gdMobile, alt: 'Three phone screens: the GlobalDocs homepage, the open menu and the Plan Your Trip page' },
-      { src: gdPlan, alt: 'Plan Your Trip page with a city skyline photo and the start of the enquiry form' },
-      { src: gdAbout, alt: 'GlobalDocs About page headed Travel is more than movement' },
+      { src: gdMobile, alt: 'Three phone screens: the GlobalDocs homepage, the open menu and the Services page' },
+      { src: gdServices, alt: 'GlobalDocs Services page listing the documents the service handles' },
+      { src: gdAbout, alt: 'GlobalDocs About page describing the service and its partnerships' },
     ],
   },
   {
