@@ -1,78 +1,95 @@
-import { useState } from 'react';
-import PageHeader from '../components/PageHeader.jsx';
+import { Link } from 'react-router-dom';
+import Img from '../components/Img.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
 import CtaBand from '../components/CtaBand.jsx';
-import Button from '../components/Button.jsx';
 import { projects } from '../data/projects.js';
 import { services } from '../data/services.js';
 import styles from './Portfolio.module.css';
 
-const filters = [{ id: 'all', name: 'All work' }, ...services.map(({ id, name }) => ({ id, name }))];
+const [lead, ...others] = projects.filter((p) => p.type !== 'sample');
+const samples = projects.filter((p) => p.type === 'sample');
+
+/** Project name on the left, what it is on the right. */
+function Caption({ project }) {
+  return (
+    <div className={styles.caption}>
+      <h2>{project.name}</h2>
+      <p>
+        {project.category}
+        {project.year && `, ${project.year}`}
+      </p>
+    </div>
+  );
+}
 
 export default function Portfolio() {
-  const [active, setActive] = useState('all');
-  const shown = active === 'all' ? projects : projects.filter((p) => p.service === active);
-  const hasDemo = projects.some((p) => p.type === 'sample');
-
   return (
     <>
-      <PageHeader
-        eyebrow="Portfolio"
-        title="Selected work."
-        lead="Websites and 3D architectural visualisation. Every project is labelled, and stock-photo samples are marked clearly."
-      />
+      <header className={`container ${styles.intro}`}>
+        <h1>See it first.</h1>
+        <p>Websites and 3D architectural visuals, made in Ghana by VOXJAQ.</p>
+      </header>
 
-      <section className={styles.body}>
-        <div className="container">
-          {projects.length === 0 ? (
-            <div className={styles.empty}>
-              <h2>Our portfolio is being prepared.</h2>
-              <p className="lead">
-                Project case studies will be published here shortly. In the meantime, we are happy to share relevant
-                examples of our work directly. Get in touch and tell us what you are planning.
-              </p>
-              <Button to="/contact" arrow>
-                Request examples
-              </Button>
-            </div>
-          ) : (
-            <>
-              <div className={styles.toolbar}>
-                <div role="group" aria-label="Filter projects by service" className={styles.filters}>
-                  {filters.map((f) => (
-                    <button
-                      key={f.id}
-                      type="button"
-                      aria-pressed={active === f.id}
-                      onClick={() => setActive(f.id)}
-                      className={styles.filter}
-                    >
-                      {f.name}
-                    </button>
-                  ))}
-                </div>
-                {hasDemo && (
-                  <p className={styles.note}>
-                    <strong>Sample imagery</strong> entries use stock photography as placeholders until our own
-                    visualisation work is published. They are not VOXJAQ projects.
-                  </p>
-                )}
+      <article>
+        <Link to={`/portfolio/${lead.slug}`} className={styles.lead}>
+          <div className={styles.leadPicture}>
+            <Img src={lead.cover.src} alt={lead.cover.alt} sizes="100vw" decoding="async" fetchPriority="high" />
+          </div>
+          <div className="container">
+            <Caption project={lead} />
+          </div>
+        </Link>
+        {lead.gallery?.length > 1 && (
+          <div className={`container ${styles.details}`}>
+            {lead.gallery.slice(1, 3).map((img) => (
+              <div key={img.src} data-reveal>
+                <Img src={img.src} alt={img.alt} sizes="(min-width: 48rem) 60vw, 100vw" loading="lazy" decoding="async" />
               </div>
-              <p className="visually-hidden" aria-live="polite">
-                Showing {shown.length} project{shown.length === 1 ? '' : 's'}
-              </p>
-              <div className={styles.grid}>
-                {shown.map((p, i) => (
-                  <ProjectCard key={p.slug} project={p} headingLevel={2} large={i === 0} eager={i === 0} />
-                ))}
+            ))}
+          </div>
+        )}
+      </article>
+
+      <div className={`container ${styles.pair}`}>
+        {others.map((p) => (
+          <article key={p.slug} data-reveal>
+            <Link to={`/portfolio/${p.slug}`} className={styles.project}>
+              <div className={styles.picture}>
+                <Img src={p.cover.src} alt={p.cover.alt} sizes="(min-width: 48rem) 45vw, 100vw" loading="lazy" decoding="async" />
               </div>
-              {shown.length === 0 && <p className={styles.none}>No projects in this category yet.</p>}
-            </>
-          )}
-        </div>
+              <Caption project={p} />
+            </Link>
+          </article>
+        ))}
+      </div>
+
+      <section className={`container ${styles.services}`} aria-label="What we do">
+        {services.map((s) => (
+          <div key={s.id} data-reveal>
+            <h2>
+              <Link to={`/services#${s.id}`}>{s.name}</Link>
+            </h2>
+            <p>{s.short}</p>
+          </div>
+        ))}
       </section>
 
-      <CtaBand location="portfolio_cta" title="Want results like these for your project?" />
+      {samples.length > 0 && (
+        <section className={`container ${styles.samples}`} aria-labelledby="samples-title">
+          <div className={styles.samplesHead}>
+            <h2 id="samples-title">Sample imagery</h2>
+            <p>
+              Stock photographs, used as placeholders until more of our own visualisation work is published. They are not
+              VOXJAQ projects.
+            </p>
+          </div>
+          {samples.map((p) => (
+            <ProjectCard key={p.slug} project={p} />
+          ))}
+        </section>
+      )}
+
+      <CtaBand location="portfolio_cta" title="Have something to build?" />
     </>
   );
 }
