@@ -7,6 +7,9 @@
   "name": "voxjaq-public",
   "compatibility_date": "2026-12-17",
   "main": "./worker/index.js",
+  // Needed by `npx wrangler preview`, which Cloudflare runs for every branch
+  // except main to give it its own preview link. It can stay empty.
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
