@@ -64,20 +64,9 @@ Contact details set to `null` are **hidden**, not shown as placeholders. WhatsAp
 4. Run `python3 tools/responsive-images.py`. It makes a 900px phone version of each new image, so phones download much smaller files.
 5. Rebuild. The project gets its own page at `/portfolio/<slug>`, is added to the sitemap, and appears on the Home page, the Portfolio grid and the matching service section.
 
-The Portfolio page opens with the `apartment-building` entry, so keep that one. Entries with `type: 'sample'` appear in their own section lower down.
+On the Portfolio page, the first entry that is not a sample opens the page as a full-width picture and the rest follow in pairs. Entries with `type: 'sample'` appear in their own section lower down.
 
 Current entries: the Three-Storey Apartment Building (VOXJAQ 3D visualisation), the GlobalDocs travel agency website (live at global-dox.pages.dev), the VOXJAQ website (in-house, live) and two **sample imagery** placeholders, Contemporary Residence and Timber House, which use free Pexels stock photos and are labelled as not VOXJAQ work. Replace them with your own renders or client work as soon as it is available, then delete `src/assets/projects/sample-*` and `src/assets/projects/stock`.
-
-## Portfolio page opening scene
-
-A white 3D model of the apartment building stands on a phone. Scrolling paints in its materials, moves the camera to where the finished render was taken, and fades to that render.
-
-- `src/components/portfolio/Stage.jsx`: the scroll timeline. Scrolling drives it, so nothing runs while the page rests.
-- `src/components/portfolio/model.js`: the building, phone and camera, using three.js (about 143 KB compressed). It downloads only after the page has loaded, and only on this page.
-- `src/assets/portfolio/model-poster.webp` (about 50 KB): a still of the opening view. It shows first, and stays in place of the 3D on 2G or data-saver connections and where WebGL is missing.
-- Visitors who ask for reduced motion see the still and the render one after the other.
-
-If you change the model or its opening view, make a new still so the two match. If `apartment-building/exterior.webp` is replaced by a different picture, the camera values in `model.js` (`SHOT`) no longer line up.
 
 ## Hero video and images
 

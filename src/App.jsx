@@ -23,7 +23,7 @@ export default function App() {
         Skip to content
       </a>
       <Header />
-      <main id="main" tabIndex={-1} className={/^\/(portfolio\/?)?$/.test(pathname) ? undefined : 'below-header'}>
+      <main id="main" tabIndex={-1} className={pathname === '/' ? undefined : 'below-header'}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />

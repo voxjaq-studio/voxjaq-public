@@ -1,87 +1,95 @@
 import { Link } from 'react-router-dom';
-import Stage from '../components/portfolio/Stage.jsx';
-import WorkList from '../components/portfolio/WorkList.jsx';
+import Img from '../components/Img.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import { projects } from '../data/projects.js';
-import { services, process } from '../data/services.js';
+import { services } from '../data/services.js';
 import styles from './Portfolio.module.css';
 
-const work = projects.filter((p) => p.type !== 'sample');
+const [lead, ...others] = projects.filter((p) => p.type !== 'sample');
 const samples = projects.filter((p) => p.type === 'sample');
 
-/* Short display names; the full ones are on the Services page. */
-const serviceTitle = {
-  'web-development': 'Websites',
-  '3d-architectural-visualisation': '3D visuals',
-};
+/** Project name on the left, what it is on the right. */
+function Caption({ project }) {
+  return (
+    <div className={styles.caption}>
+      <h2>{project.name}</h2>
+      <p>
+        {project.category}
+        {project.year && `, ${project.year}`}
+      </p>
+    </div>
+  );
+}
 
 export default function Portfolio() {
   return (
     <>
-      {/* id="hero" keeps the site header light while this dark part is on screen. */}
-      <div id="hero" className={styles.dark}>
-        <Stage />
-        <section id="work" className={styles.work} aria-labelledby="work-title">
-          <div className="container">
-            <h2 id="work-title" className={styles.workTitle}>
-              Selected work
-            </h2>
+      <header className={`container ${styles.intro}`}>
+        <h1>See it first.</h1>
+        <p>Websites and 3D architectural visuals, made in Ghana by VOXJAQ.</p>
+      </header>
+
+      <article>
+        <Link to={`/portfolio/${lead.slug}`} className={styles.lead}>
+          <div className={styles.leadPicture}>
+            <Img src={lead.cover.src} alt={lead.cover.alt} sizes="100vw" decoding="async" fetchPriority="high" />
           </div>
-          <WorkList projects={work} />
-        </section>
+          <div className="container">
+            <Caption project={lead} />
+          </div>
+        </Link>
+        {lead.gallery?.length > 1 && (
+          <div className={`container ${styles.details}`}>
+            {lead.gallery.slice(1, 3).map((img) => (
+              <div key={img.src} data-reveal>
+                <Img src={img.src} alt={img.alt} sizes="(min-width: 48rem) 60vw, 100vw" loading="lazy" decoding="async" />
+              </div>
+            ))}
+          </div>
+        )}
+      </article>
+
+      <div className={`container ${styles.pair}`}>
+        {others.map((p) => (
+          <article key={p.slug} data-reveal>
+            <Link to={`/portfolio/${p.slug}`} className={styles.project}>
+              <div className={styles.picture}>
+                <Img src={p.cover.src} alt={p.cover.alt} sizes="(min-width: 48rem) 45vw, 100vw" loading="lazy" decoding="async" />
+              </div>
+              <Caption project={p} />
+            </Link>
+          </article>
+        ))}
       </div>
 
-      <section className="section" aria-labelledby="services-title">
-        <div className="container">
-          <h2 id="services-title" className={styles.heading}>
-            What we do
-          </h2>
-          <ul className={styles.services}>
-            {services.map((s) => (
-              <li key={s.id} data-reveal>
-                <Link to={`/services#${s.id}`} className={styles.service}>
-                  <h3>{serviceTitle[s.id] || s.name}</h3>
-                  <p>{s.short}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          <h2 className={`${styles.heading} ${styles.processHeading}`}>How a project goes</h2>
-          <ol className={styles.process}>
-            {process.map((p) => (
-              <li key={p.step} data-reveal>
-                <h3>{p.title}</h3>
-                <p>{p.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
+      <section className={`container ${styles.services}`} aria-label="What we do">
+        {services.map((s) => (
+          <div key={s.id} data-reveal>
+            <h2>
+              <Link to={`/services#${s.id}`}>{s.name}</Link>
+            </h2>
+            <p>{s.short}</p>
+          </div>
+        ))}
       </section>
 
       {samples.length > 0 && (
-        <section className={`section section--white`} aria-labelledby="samples-title">
-          <div className="container">
-            <div className={styles.samplesHead}>
-              <h2 id="samples-title" className={styles.heading}>
-                Sample imagery
-              </h2>
-              <p>
-                These use stock photography as placeholders until more of our own visualisation work is published. They
-                are not VOXJAQ projects.
-              </p>
-            </div>
-            <div className={styles.samples}>
-              {samples.map((p) => (
-                <ProjectCard key={p.slug} project={p} />
-              ))}
-            </div>
+        <section className={`container ${styles.samples}`} aria-labelledby="samples-title">
+          <div className={styles.samplesHead}>
+            <h2 id="samples-title">Sample imagery</h2>
+            <p>
+              Stock photographs, used as placeholders until more of our own visualisation work is published. They are not
+              VOXJAQ projects.
+            </p>
           </div>
+          {samples.map((p) => (
+            <ProjectCard key={p.slug} project={p} />
+          ))}
         </section>
       )}
 
-      <CtaBand location="portfolio_cta" title="Want results like these for your project?" />
+      <CtaBand location="portfolio_cta" title="Have something to build?" />
     </>
   );
 }
