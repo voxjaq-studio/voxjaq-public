@@ -11,10 +11,13 @@ const range = (t, a, b) => {
   return x * x * (3 - 2 * x);
 };
 
-/** Slow or data-saving connections keep the still picture instead of 3D. */
+/**
+ * Very slow or data-saving connections keep the still picture instead of 3D.
+ * 3G is allowed: browsers often report "3g" briefly on a good connection.
+ */
 function canLoad3D() {
   const c = navigator.connection;
-  if (c?.saveData || /(^|-)(2g|3g)$/.test(c?.effectiveType || '')) return false;
+  if (c?.saveData || /2g$/.test(c?.effectiveType || '')) return false;
   return true;
 }
 

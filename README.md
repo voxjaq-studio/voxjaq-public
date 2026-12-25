@@ -74,7 +74,7 @@ A white 3D model of the apartment building stands on a phone. Scrolling paints i
 
 - `src/components/portfolio/Stage.jsx`: the scroll timeline. Scrolling drives it, so nothing runs while the page rests.
 - `src/components/portfolio/model.js`: the building, phone and camera, using three.js (about 143 KB compressed). It downloads only after the page has loaded, and only on this page.
-- `src/assets/portfolio/model-poster.webp` (about 50 KB): a still of the opening view. It shows first, and stays in place of the 3D on 2G, 3G or data-saver connections and where WebGL is missing.
+- `src/assets/portfolio/model-poster.webp` (about 50 KB): a still of the opening view. It shows first, and stays in place of the 3D on 2G or data-saver connections and where WebGL is missing.
 - Visitors who ask for reduced motion see the still and the render one after the other.
 
 If you change the model or its opening view, make a new still so the two match. If `apartment-building/exterior.webp` is replaced by a different picture, the camera values in `model.js` (`SHOT`) no longer line up.
