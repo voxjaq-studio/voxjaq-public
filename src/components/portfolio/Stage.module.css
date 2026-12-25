@@ -1,0 +1,233 @@
+/* The tall track gives the scene room to play; the stage sticks while it does. */
+.track {
+  height: 420vh;
+  background: var(--navy);
+  color: var(--offwhite);
+}
+.stage {
+  /* Read by Stage.jsx: keep as plain percentages. */
+  --focus-x: 50%;
+  --model-y: 58%;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ---------- Opening ---------- */
+.title {
+  position: absolute;
+  inset: 33% 0 auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  /* Sized so both words clear the building at any screen shape. */
+  font-size: min(9.2vw, 20vw - 14.4svh - 1rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  z-index: 0;
+}
+.title span {
+  display: block;
+  will-change: transform;
+}
+.still {
+  /* Same size as the 3D model's opening view, so the swap is not noticeable. */
+  position: absolute;
+  left: 50%;
+  top: var(--model-y);
+  width: min(136vw, 140svh);
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+.foot,
+.caption {
+  position: absolute;
+  inset: auto 0 clamp(1.25rem, 4svh, 2.5rem);
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--s-5);
+}
+.foot p {
+  color: #b7bdc8;
+  line-height: 1.5;
+}
+.foot strong {
+  color: var(--offwhite);
+  font-weight: 600;
+}
+.jump {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.4rem;
+  border-radius: var(--radius);
+  background: var(--offwhite);
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--dur) var(--ease);
+}
+.jump:hover {
+  background: #a9e2c7;
+}
+.jump:focus-visible {
+  outline-color: #3fc28e;
+}
+
+/* ---------- Finished render ---------- */
+.render {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+}
+.render img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus-x) 50%;
+}
+.render::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgba(16, 26, 43, 0.92) 0%, rgba(16, 26, 43, 0.55) 18%, rgba(16, 26, 43, 0) 42%),
+    linear-gradient(180deg, rgba(16, 26, 43, 0.6) 0%, rgba(16, 26, 43, 0) 18%);
+}
+.caption {
+  flex-direction: column;
+  align-items: flex-start;
+  opacity: 0;
+  visibility: hidden;
+}
+.caption h2 {
+  font-size: var(--fs-2xl);
+}
+.caption p {
+  margin-top: var(--s-2);
+  color: #d5d9e0;
+}
+
+/* ---------- Upright screens ---------- */
+@media (max-aspect-ratio: 6/5) {
+  .track {
+    height: 360vh;
+  }
+  .stage {
+    --focus-x: 66%;
+    --model-y: 52%;
+  }
+  .title {
+    inset: calc(var(--header-h) + 5svh) 0 auto;
+    justify-content: flex-start;
+    gap: 0.22em;
+    font-size: min(18vw, 13svh);
+  }
+  .foot,
+  .caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-4);
+  }
+  .render {
+    inset: 14svh 0 auto;
+    height: 50svh;
+  }
+  .render::after {
+    background: none;
+  }
+}
+
+/* ---------- No motion, or no JavaScript: everything in reading order ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .stage {
+    height: auto;
+  }
+  .stage {
+    position: relative;
+    padding-top: 100svh;
+  }
+  .title {
+    top: 30svh;
+  }
+  .still {
+    top: 58svh;
+  }
+  .canvas {
+    display: none;
+  }
+  .foot {
+    bottom: auto;
+    top: calc(100svh - 7rem);
+  }
+  .render,
+  .caption {
+    position: relative;
+    inset: auto;
+    height: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+  .render::after {
+    display: none;
+  }
+  .caption {
+    padding-block: var(--s-5);
+  }
+}
+@media (scripting: none) {
+  .track,
+  .stage {
+    height: auto;
+  }
+  .stage {
+    position: relative;
+    padding-top: 100svh;
+  }
+  .title {
+    top: 30svh;
+  }
+  .still {
+    top: 58svh;
+  }
+  .foot {
+    bottom: auto;
+    top: calc(100svh - 7rem);
+  }
+  .render,
+  .caption {
+    position: relative;
+    inset: auto;
+    height: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+}
+@media (max-aspect-ratio: 6/5) and (prefers-reduced-motion: reduce) {
+  .title {
+    top: calc(var(--header-h) + 5svh);
+  }
+  .foot {
+    top: calc(100svh - 10rem);
+  }
+}
