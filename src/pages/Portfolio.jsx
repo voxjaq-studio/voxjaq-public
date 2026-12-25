@@ -1,76 +1,85 @@
-import { useState } from 'react';
-import PageHeader from '../components/PageHeader.jsx';
+import { Link } from 'react-router-dom';
+import Stage from '../components/portfolio/Stage.jsx';
+import WorkList from '../components/portfolio/WorkList.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
 import CtaBand from '../components/CtaBand.jsx';
-import Button from '../components/Button.jsx';
 import { projects } from '../data/projects.js';
-import { services } from '../data/services.js';
+import { services, process } from '../data/services.js';
 import styles from './Portfolio.module.css';
 
-const filters = [{ id: 'all', name: 'All work' }, ...services.map(({ id, name }) => ({ id, name }))];
+const work = projects.filter((p) => p.type !== 'sample');
+const samples = projects.filter((p) => p.type === 'sample');
+
+/* Short display names; the full ones are on the Services page. */
+const serviceTitle = {
+  'web-development': 'Websites',
+  '3d-architectural-visualisation': '3D visuals',
+};
 
 export default function Portfolio() {
-  const [active, setActive] = useState('all');
-  const shown = active === 'all' ? projects : projects.filter((p) => p.service === active);
-  const hasDemo = projects.some((p) => p.type === 'sample');
-
   return (
     <>
-      <PageHeader
-        eyebrow="Portfolio"
-        title="Selected work."
-        lead="Websites and 3D architectural visualisation. Every project is labelled, and stock-photo samples are marked clearly."
-      />
+      {/* id="hero" keeps the site header light while this dark part is on screen. */}
+      <div id="hero" className={styles.dark}>
+        <Stage />
+        <section id="work" className={styles.work} aria-labelledby="work-title">
+          <div className="container">
+            <h2 id="work-title" className={styles.workTitle}>
+              Selected work
+            </h2>
+          </div>
+          <WorkList projects={work} />
+        </section>
+      </div>
 
-      <section className={styles.body}>
+      <section className="section" aria-labelledby="services-title">
         <div className="container">
-          {projects.length === 0 ? (
-            <div className={styles.empty}>
-              <h2>Our portfolio is being prepared.</h2>
-              <p className="lead">
-                Project case studies will be published here shortly. In the meantime, we are happy to share relevant
-                examples of our work directly. Get in touch and tell us what you are planning.
-              </p>
-              <Button to="/contact" arrow>
-                Request examples
-              </Button>
-            </div>
-          ) : (
-            <>
-              <div className={styles.toolbar}>
-                <div role="group" aria-label="Filter projects by service" className={styles.filters}>
-                  {filters.map((f) => (
-                    <button
-                      key={f.id}
-                      type="button"
-                      aria-pressed={active === f.id}
-                      onClick={() => setActive(f.id)}
-                      className={styles.filter}
-                    >
-                      {f.name}
-                    </button>
-                  ))}
-                </div>
-                {hasDemo && (
-                  <p className={styles.note}>
-                    <strong>Sample imagery</strong> entries use stock photography as placeholders until our own
-                    visualisation work is published. They are not VOXJAQ projects.
-                  </p>
-                )}
-              </div>
-              <p className="visually-hidden" aria-live="polite">
-                Showing {shown.length} project{shown.length === 1 ? '' : 's'}
-              </p>
-              <div className={styles.grid}>
-                {shown.map((p, i) => (
-                  <ProjectCard key={p.slug} project={p} headingLevel={2} large={i === 0} eager={i === 0} />
-                ))}
-              </div>
-              {shown.length === 0 && <p className={styles.none}>No projects in this category yet.</p>}
-            </>
-          )}
+          <h2 id="services-title" className={styles.heading}>
+            What we do
+          </h2>
+          <ul className={styles.services}>
+            {services.map((s) => (
+              <li key={s.id} data-reveal>
+                <Link to={`/services#${s.id}`} className={styles.service}>
+                  <h3>{serviceTitle[s.id] || s.name}</h3>
+                  <p>{s.short}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <h2 className={`${styles.heading} ${styles.processHeading}`}>How a project goes</h2>
+          <ol className={styles.process}>
+            {process.map((p) => (
+              <li key={p.step} data-reveal>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
+
+      {samples.length > 0 && (
+        <section className={`section section--white`} aria-labelledby="samples-title">
+          <div className="container">
+            <div className={styles.samplesHead}>
+              <h2 id="samples-title" className={styles.heading}>
+                Sample imagery
+              </h2>
+              <p>
+                These use stock photography as placeholders until more of our own visualisation work is published. They
+                are not VOXJAQ projects.
+              </p>
+            </div>
+            <div className={styles.samples}>
+              {samples.map((p) => (
+                <ProjectCard key={p.slug} project={p} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <CtaBand location="portfolio_cta" title="Want results like these for your project?" />
     </>
